@@ -1,0 +1,31 @@
+# storage/settings.py
+
+import os
+import json
+from config import DATA_DIR
+from threading import Lock
+
+file_lock = Lock()
+
+def load_bot_settings(bot_id):
+    settings_file = os.path.join(DATA_DIR, f"settings_{bot_id}.json")
+    default_settings = {
+        "leverage": 5,
+        "stop_loss_pct": 2.5,
+        "take_profit_pct": 3.0,
+        "buy_hours": "00:00-23:59",
+        "allocation_pct": 100,
+        "kill_switch_pct": 5.0
+    }
+    if not os.path.exists(settings_file):
+        return default_settings
+    with file_lock, open(settings_file, "r") as f:
+        settings = json.load(f)
+    for k, v in default_settings.items():
+        settings.setdefault(k, v)
+    return settings
+
+def save_bot_settings(bot_id, settings):
+    settings_file = os.path.join(DATA_DIR, f"settings_{bot_id}.json")
+    with file_lock, open(settings_file, "w") as f:
+        json.dump(settings, f, indent=2)

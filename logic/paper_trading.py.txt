@@ -1,0 +1,169 @@
+# logic/paper_trading.py
+
+import os
+import json
+import logging
+from config import BOTS
+from utils import pretty_now
+from storage.settings import load_bot_settings
+from storage.account import load_account, save_account
+from logic.live_helpers import _parse_buy_hours, _in_buy_hours
+from api.coinex_api import get_coinex_index_price
+
+DATA_DIR = "data"
+
+def handle_paper_webhook(bot_id, action, symbol):
+    os.makedirs(DATA_DIR, exist_ok=True)
+    settings = load_bot_settings(bot_id)
+    leverage = settings.get("leverage", 5)
+    stop_loss_pct = settings.get("stop_loss_pct", 2.5)
+    take_profit_pct = settings.get("take_profit_pct", 3.0)
+    allocation_pct = settings.get("allocation_pct", 100)
+    buy_hours = settings.get("buy_hours", "")
+    account = load_account(bot_id)
+    balance = float(account.get("balance", 0.0))
+    positions = account.get("positions", {})
+    trade_log = account.get("trade_log", [])
+    current_price = get_coinex_index_price(symbol)
+    if current_price == 0.0 or current_price is None:
+        logging.error(f"handle_paper_webhook: no valid price for {symbol}, skipping trade")
+        return {"status": "error", "message": "Cannot get current price"}
+    
+    # Check allowed buy hours for buy or short actions
+    if action in ["buy", "short"]:
+        buy_windows = _parse_buy_hours(buy_hours)
+        if not _in_buy_hours(buy_windows):
+            logging.info(f"handle_paper_webhook: skipped {action} for {symbol} due to buy hours restriction")
+            return {"status": "skipped_out_of_hours", "message": f"Trade skipped for {symbol} due to buy hours restriction"}
+    
+    bot_name = BOTS[bot_id]["name"]
+    trade_entry = None
+    if action in ["buy", "short"]:
+        is_long = action == "buy"
+        side = "long" if is_long else "short"
+        sign = 1 if is_long else -1
+        pos = positions.get(symbol, None)
+        if pos and pos["side"] != side:
+            close_price = current_price
+            reason = "Opposite signal"
+            sign_pos = 1 if pos["side"] == "long" else -1
+            if sign_pos * (current_price - pos["entry_price"]) >= sign_pos * (pos["take_profit_price"] - pos["entry_price"]):
+                close_price = pos["take_profit_price"]
+                reason = "Take Profit"
+            elif sign_pos * (current_price - pos["entry_price"]) <= sign_pos * (pos["stop_loss_price"] - pos["entry_price"]):
+                close_price = pos["stop_loss_price"]
+                reason = "Stop Loss"
+            pnl = pos["size"] * (close_price - pos["entry_price"]) * (1 if pos["side"] == "long" else -1)
+            fee = pos["size"] * close_price * 0.0005  # 0.05% taker fee
+            balance += pos["margin"] + pnl - fee
+            profit_pct = ((pnl - fee) / (pos["size"] * pos["entry_price"]) * 100) if pos["size"] else 0
+            trade_log.append({
+                "time": pretty_now(),
+                "symbol": symbol,
+                "action": "sell" if pos["side"] == "long" else "cover",
+                "volume": pos["size"],
+                "entry": pos["entry_price"],
+                "exit": close_price,
+                "leverage": pos["leverage"],
+                "profit": pnl - fee,
+                "profit_pct": profit_pct,
+                "reason": reason,
+                "bot": bot_name,
+                "fee": fee,
+                "side": pos["side"].capitalize()
+            })
+            del positions[symbol]
+            pos = None
+        new_margin = balance * (allocation_pct / 100)
+        new_position_value = new_margin * leverage
+        new_size = new_position_value / current_price
+        if new_margin > balance:
+            logging.error(f"handle_paper_webhook: insufficient balance for bot {bot_id}, balance={balance}, new_margin={new_margin}")
+            return {"status": "error", "message": "Insufficient balance for margin"}
+        if pos:
+            open_count = pos.get("open_count", 0)
+            if open_count >= 5:
+                return {"status": "error", "message": "Max 5 positions per coin"}
+            old_size = pos["size"]
+            old_entry = pos["entry_price"]
+            total_size = old_size + new_size
+            avg_entry = (old_size * old_entry + new_size * current_price) / total_size
+            pos["size"] = total_size
+            pos["entry_price"] = avg_entry
+            pos["margin"] += new_margin
+            pos["open_count"] = open_count + 1
+        else:
+            avg_entry = current_price
+            pos = {
+                "side": side,
+                "size": new_size,
+                "entry_price": avg_entry,
+                "leverage": leverage,
+                "margin": new_margin,
+                "open_count": 1
+            }
+            positions[symbol] = pos
+        tp_price = avg_entry * (1 + sign * take_profit_pct / 100)
+        sl_price = avg_entry * (1 - sign * stop_loss_pct / 100)
+        pos["take_profit_price"] = tp_price
+        pos["stop_loss_price"] = sl_price
+        fee = new_size * current_price * 0.0005  # 0.05% taker fee
+        balance -= new_margin + fee
+        trade_entry = {
+            "time": pretty_now(),
+            "symbol": symbol,
+            "action": action,
+            "volume": new_size,
+            "entry": current_price,
+            "exit": None,
+            "leverage": leverage,
+            "profit": None,
+            "profit_pct": None,
+            "reason": "Open",
+            "bot": bot_name,
+            "fee": fee,
+            "side": side.capitalize()
+        }
+        trade_log.append(trade_entry)
+    elif action in ["sell", "cover"]:
+        expected_side = "long" if action == "sell" else "short"
+        pos = positions.get(symbol, None)
+        if not pos or pos["side"] != expected_side:
+            return {"status": "skipped", "message": "No matching position to close"}
+        close_price = current_price
+        reason = "TradingView Signal"
+        sign = 1 if pos["side"] == "long" else -1
+        if sign * (current_price - pos["entry_price"]) >= sign * (pos["take_profit_price"] - pos["entry_price"]):
+            close_price = pos["take_profit_price"]
+            reason = "Take Profit"
+        elif sign * (current_price - pos["entry_price"]) <= sign * (pos["stop_loss_price"] - pos["entry_price"]):
+            close_price = pos["stop_loss_price"]
+            reason = "Stop Loss"
+        pnl = pos["size"] * (close_price - pos["entry_price"]) * sign
+        fee = pos["size"] * close_price * 0.0005  # 0.05% taker fee
+        profit_pct = ((pnl - fee) / (pos["size"] * pos["entry_price"]) * 100) if pos["size"] else 0
+        balance += pos["margin"] + pnl - fee
+        trade_entry = {
+            "time": pretty_now(),
+            "symbol": symbol,
+            "action": action,
+            "volume": pos["size"],
+            "entry": pos["entry_price"],
+            "exit": close_price,
+            "leverage": pos["leverage"],
+            "profit": pnl - fee,
+            "profit_pct": profit_pct,
+            "reason": reason,
+            "bot": bot_name,
+            "fee": fee,
+            "side": pos["side"].capitalize()
+        }
+        trade_log.append(trade_entry)
+        del positions[symbol]
+    else:
+        return {"status": "error", "message": "Unsupported action"}
+    account["balance"] = balance
+    account["positions"] = positions
+    account["trade_log"] = trade_log
+    save_account(bot_id, account)
+    return {"paper_trade": trade_entry, "positions": positions}

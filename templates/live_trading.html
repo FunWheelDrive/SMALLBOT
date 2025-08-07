@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="20">
+    <title>Live Trading - CoinBot</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #1a202c;
+            color: #e2e8f0;
+        }
+        header {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 15px;
+            background-color: #2d3748;
+            border-bottom: 1px solid #4a5568;
+            border-radius: 8px;
+        }
+        .container {
+            max-width: 1200px;
+            background-color: #2d3748;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        h2 {
+            color: #f0b90b;
+            margin-bottom: 20px;
+        }
+        label {
+            color: #e2e8f0;
+            font-weight: bold;
+        }
+        input[type="number"], input[type="text"] {
+            background-color: #4a5568;
+            color: #e2e8f0;
+            border: 1px solid #718096;
+            border-radius: 4px;
+            padding: 8px;
+            width: 100px;
+        }
+        input[type="checkbox"] {
+            margin-right: 10px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .btn-primary {
+            background-color: #f0b90b;
+            border-color: #f0b90b;
+            color: #1a202c;
+        }
+        .btn-primary:hover {
+            background-color: #d4a017;
+            border-color: #d4a017;
+        }
+        .btn-secondary {
+            background-color: #4a5568;
+            border-color: #4a5568;
+            color: #e2e8f0;
+        }
+        .btn-secondary:hover {
+            background-color: #718096;
+            border-color: #718096;
+        }
+        .positive { color: #28a745; }
+        .negative { color: #dc3545; }
+        .neutral { color: #e2e8f0; }
+        a { color: #f0b90b; }
+        a:hover { color: #d4a017; text-decoration: underline; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #4a5568;
+            padding: 10px;
+            text-align: right;
+            color: #e2e8f0;
+        }
+        th {
+            background-color: #2d3748;
+            text-align: left;
+            font-weight: bold;
+        }
+        td {
+            background-color: #2d3748;
+        }
+        .nav-tabs .nav-link {
+            color: #e2e8f0;
+            background-color: #2d3748;
+            border: 1px solid #4a5568;
+        }
+        .nav-tabs .nav-link.active {
+            color: #f0b90b;
+            background-color: #4a5568;
+            border-bottom: 2px solid #f0b90b;
+        }
+        .nav-tabs .nav-link:hover {
+            color: #d4a017;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div>
+            <img src="/static/COINBO.png" alt="CoinBo Logo" style="width: 100px; height: auto; margin-right: 10px;">
+            <span>Live Trading</span>
+        </div>
+    </header>
+
+    <div class="container">
+        {% if session.get('settings_auth') %}
+            <h2>Live Trading Settings</h2>
+            {% if master_enabled %}
+              <div style="background:#144c28;color:#d3f9d8;border-radius:6px;padding:10px 16px;margin-bottom:20px;font-weight:bold;">
+                <span>&#9989; Live Trading is <span style="text-decoration:underline">ENABLED</span> for all bots.</span>
+              </div>
+            {% else %}
+              <div style="background:#4c1414;color:#ffd6d6;border-radius:6px;padding:10px 16px;margin-bottom:20px;font-weight:bold;">
+                <span>&#10060; Live Trading is <span style="text-decoration:underline">DISABLED</span> for all bots.</span>
+              </div>
+            {% endif %}
+            <p>Daily P/L: <span class="{{ 'positive' if daily_pl > 0 else 'negative' if daily_pl < 0 else 'neutral' }}">{{ daily_pl|round(2) }}%</span> | Balance: ${{ balance|round(2) }} | Kill Switch %: <span class="neutral">{{ kill_switch_pct|round(2) }}%</span></p>
+            <form method="POST">
+                <div class="form-group">
+                    <label>Kill Switch % Loss (all bots):</label>
+                    <input type="number" name="kill_switch_pct" value="{{ kill_switch_pct }}" step="0.1">
+                </div>
+                {% for bot_id, bot in bots.items() %}
+                    <div class="form-group">
+                        <label>Enable live trading for {{ bot.name }}:</label>
+                        <input type="checkbox" name="bot_enabled_{{ bot_id }}" {% if bot_enabled[bot_id] %}checked{% endif %}>
+                    </div>
+                    {# REMOVED: Percent of Equity Per Trade for {{ bot.name }} and input #}
+                {% endfor %}
+                <div class="form-group">
+                    <label>Master Enable live trading (all bots):</label>
+                    <input type="checkbox" name="master_enabled" {% if master_enabled %}checked{% endif %}>
+                </div>
+                <button type="submit" class="btn btn-primary">Save</button>
+                <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back</a>
+            </form>
+        {% else %}
+            <h2>Authentication Required</h2>
+            <p>Please <a href="{{ url_for('settings_login', redirect_to='live_trading') }}">log in</a> to access live trading settings.</p>
+            <p><a href="{{ url_for('dashboard') }}">Back to dashboard</a></p>
+        {% endif %}
+
+        <h2>Open Positions</h2>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Symbol</th>
+                    <th>Volume</th>
+                    <th>Entry</th>
+                    <th>Current</th>
+                    <th>Lev</th>
+                    <th>Margin</th>
+                    <th>Pos. Size</th>
+                    <th>P/L</th>
+		    <th>P/L %</th>
+                    <th>Fees</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{ positions_html|safe }}
+            </tbody>
+        </table>
+
+        <h2>Trade Log</h2>
+        <ul class="nav nav-tabs">
+            {% set today = now.strftime('%Y-%m-%d') %}
+            {% for i in range(15) %}
+                {% set date = (now - datetime.timedelta(days=i)).strftime('%Y-%m-%d') %}
+                <li class="nav-item">
+                    <a class="nav-link {{ 'active' if i == 0 else '' }}" data-toggle="tab" href="#live-day-{{ date }}">{{ 'Today' if i == 0 else 'Yesterday' if i == 1 else (now - datetime.timedelta(days=i)).strftime('%b %d, %Y') }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+        <div class="tab-content">
+            {% for i in range(15) %}
+                {% set date = (now - datetime.timedelta(days=i)).strftime('%Y-%m-%d') %}
+                <div id="live-day-{{ date }}" class="tab-pane fade {{ 'show active' if i == 0 else '' }}">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Symbol</th>
+                                <th>Action</th>
+                                <th>Reason</th>
+                                <th>Volume</th>
+                                <th>Entry</th>
+                                <th>Exit</th>
+                                <th>Leverage</th>
+                                <th>P/L $</th>
+                                <th>P/L %</th>
+                                <th>Bot</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for entry in trade_logs %}
+                                {% if entry.time.startswith(date) %}
+                                    <tr>
+                                        <td>{{ entry['time'] }}</td>
+                                        <td>{{ entry['symbol'] }}</td>
+                                        <td>{{ entry['side'] }}</td>
+                                        <td>{{ entry['status']|default('Filled') }}</td>
+                                        <td>{{ entry['size']|format_volume }}</td>
+                                        <td>{{ entry['fill_price']|format_price }}</td>
+                                        <td>{{ entry['fill_price']|format_price }}</td>
+                                        <td>{{ entry['leverage']|default('-') }}x</td>
+                                        <td class="{{ 'positive' if (entry['pl']|float - entry['fee']|float) > 0 else 'negative' if (entry['pl']|float - entry['fee']|float) < 0 else 'neutral' }}">{{ (entry['pl']|float - entry['fee']|float)|format_profit }}</td>
+                                        <td>{{ ((entry['pl']|float - entry['fee']|float) / (entry['size']|float * entry['fill_price']|float) * 100)|round(2) if (entry['size']|float * entry['fill_price']|float) else 0.0 }}%</td>
+                                        <td>{{ entry['bot']|default('-') }}</td>
+                                    </tr>
+                                {% endif %}
+                            {% else %}
+                                <tr><td colspan="11">No trades for {{ date }}</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+    <!-- Bootstrap, Popper.js, and jQuery for tabbed trade logs to work -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" crossorigin="anonymous"></script>
+</body>
+</html>

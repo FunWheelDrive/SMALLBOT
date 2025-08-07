@@ -1,0 +1,75 @@
+# logic/live_helpers.py
+
+import os
+import hmac
+import hashlib
+import time
+import requests
+from datetime import datetime
+import logging
+from dotenv import load_dotenv
+
+load_dotenv()
+API_KEY = os.getenv("COINEX_API_KEY")
+API_SECRET = os.getenv("COINEX_API_SECRET")
+COINEX_BASE = "https://api.coinex.com/v2"
+
+def _sign_request(method, path, secret, params=None, body=""):
+    if not secret:
+        logging.error("API_SECRET is empty or not set")
+        raise ValueError("API_SECRET is required for signing")
+    if params is None:
+        params = {}
+    timestamp = str(int(time.time() * 1000))
+    full_path = f"/v2{path}" if not path.startswith("/v2") else path
+    query = "&".join([f"{k}={params[k]}" for k in sorted(params)]) if params else ""
+    full_path = full_path + ("?" + query if query else "")
+    sign_str = method.upper() + full_path + body + timestamp
+    signature = hmac.new(secret.encode('utf-8'), sign_str.encode('utf-8'), hashlib.sha256).hexdigest()
+    return signature, timestamp
+
+def _headers(signature, timestamp):
+    return {
+        "X-COINEX-KEY": API_KEY,
+        "X-COINEX-SIGN": signature,
+        "X-COINEX-TIMESTAMP": timestamp,
+        "Content-Type": "application/json"
+    }
+
+def _parse_buy_hours(buy_hours_str):
+    windows = []
+    if not buy_hours_str:
+        return windows
+    for window in buy_hours_str.split(","):
+        window = window.strip()
+        if "-" not in window:
+            continue
+        start_str, end_str = window.split("-")
+        try:
+            start = datetime.strptime(start_str.strip(), "%H:%M").time()
+            end = datetime.strptime(end_str.strip(), "%H:%M").time()
+            windows.append((start, end))
+        except Exception:
+            continue
+    return windows
+
+def _in_buy_hours(windows):
+    if not windows:
+        return True  # Allow 24/7 if no windows specified
+    now_time = datetime.now().time()
+    for start, end in windows:
+        if start <= now_time <= end:
+            return True
+    return False
+
+def _get_market_index_price(symbol):
+    path = "/futures/index"
+    url = COINEX_BASE + path
+    resp = requests.get(url, params={"market": symbol})
+    try:
+        data = resp.json()
+        if data.get("code") == 0:
+            return float(data["data"][0]["price"])
+    except Exception:
+        pass
+    return None

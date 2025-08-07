@@ -1,0 +1,31 @@
+# api/coinex_sign.py
+import time
+import hmac
+import hashlib
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+API_KEY = os.getenv("COINEX_API_KEY")
+API_SECRET = os.getenv("COINEX_API_SECRET")
+
+def sign(method, path, query_params, secret, body=None):
+    params_str = ''
+    if query_params:
+        sorted_params = sorted(query_params.items())
+        params_str = '?' + '&'.join([f"{k}={v}" for k, v in sorted_params])
+    timestamp = str(int(time.time() * 1000))
+    sign_str = method + path + params_str
+    if body is not None and method == "POST":
+        sign_str += body
+    sign_str += timestamp
+    signature = hmac.new(bytes(secret, 'latin-1'), bytes(sign_str, 'latin-1'), hashlib.sha256).hexdigest()
+    return signature, timestamp
+
+def coinex_headers(signature, timestamp):
+    return {
+        "X-COINEX-KEY": API_KEY,
+        "X-COINEX-SIGN": signature,
+        "X-COINEX-TIMESTAMP": timestamp,
+        "Content-Type": "application/json"
+    }

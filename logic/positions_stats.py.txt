@@ -1,0 +1,36 @@
+# logic/position_stats.py
+
+import logging
+
+def calculate_position_stats(positions_dict, prices_dict):
+    stats = []
+    for symbol, pos in positions_dict.items():
+        current_price = prices_dict.get(symbol, pos["entry_price"])
+        if current_price == 0.0 or current_price is None:
+            logging.error(f"calculate_position_stats: no price for {symbol}, using entry_price={pos['entry_price']}")
+            current_price = pos["entry_price"]
+        sign = 1 if pos["side"] == "long" else -1
+        pnl = pos["size"] * (current_price - pos["entry_price"]) * sign
+        fee = pos["size"] * current_price * 0.0005  # 0.05% taker fee
+        pl_class = "positive" if (pnl - fee) > 0 else "negative" if (pnl - fee) < 0 else "neutral"
+        tp_pct = abs((pos["take_profit_price"] - pos["entry_price"]) / pos["entry_price"] * 100)
+        sl_pct = abs((pos["stop_loss_price"] - pos["entry_price"]) / pos["entry_price"] * 100)
+        stats.append({
+            "symbol": symbol,
+            "side": pos["side"],
+            "size": pos["size"],
+            "entry_price": pos["entry_price"],
+            "current_price": current_price,
+            "pnl": pnl - fee,
+            "margin_used": pos["margin"],
+            "leverage": pos["leverage"],
+            "position_size": pos["size"] * current_price,
+            "pl_class": pl_class,
+            "stop_loss_pct": sl_pct,
+            "stop_loss_price": pos["stop_loss_price"],
+            "take_profit_pct": tp_pct,
+            "take_profit_price": pos["take_profit_price"],
+            "volume": pos["size"],
+            "fee": fee
+        })
+    return stats

@@ -1,0 +1,107 @@
+# api/coinex_futures_orders.py
+import requests
+import json
+import time
+import logging
+from .coinex_helpers import get_market_info
+from .coinex_sign import sign, coinex_headers, API_SECRET
+
+BASE_URL = "https://api.coinex.com"
+
+def cancel_all_stop_orders(market, retries=3, delay=1):
+    """
+    Cancel all stop orders (TP/SL) for a given market with retries.
+    Returns a dict with the API response.
+    """
+    path = "/v2/futures/cancel-all-stop-order"
+    method = "POST"
+    query_params = {}
+    body_data = {
+        "market": market,
+        "market_type": "FUTURES",
+    }
+    body_json = json.dumps(body_data, separators=(',', ':'))
+    for attempt in range(retries):
+        signature, timestamp = sign(method, path, query_params, API_SECRET, body=body_json)
+        headers = coinex_headers(signature, timestamp)
+        url = BASE_URL + path
+        try:
+            response = requests.post(url, headers=headers, data=body_json)
+            result = response.json()
+            logging.debug(f"cancel_all_stop_orders: market={market}, attempt={attempt + 1}, request={body_json}, response={result}")
+            if result.get("code") == 0:
+                return result
+            logging.warning(f"cancel_all_stop_orders: attempt {attempt + 1} failed for {market}: {result.get('message')}")
+            time.sleep(delay)
+        except Exception as e:
+            logging.error(f"cancel_all_stop_orders: attempt {attempt + 1} error for {market}: {e}")
+            time.sleep(delay)
+    return {"code": -1, "message": f"Failed to cancel stop orders for {market} after {retries} attempts"}
+
+def cancel_specific_stop_orders(market):
+    """
+    Fetch and cancel specific stop orders for a market.
+    Returns a list of cancellation results.
+    """
+    path = "/v2/futures/pending-stop-order"
+    method = "GET"
+    query_params = {"market": market, "market_type": "FUTURES"}
+    params_str = '&'.join([f"{k}={query_params[k]}" for k in sorted(query_params)])
+    signature, timestamp = sign(method, path, query_params, API_SECRET)
+    headers = coinex_headers(signature, timestamp)
+    url = BASE_URL + path + "?" + params_str
+    try:
+        response = requests.get(url, headers=headers)
+        logging.debug(f"cancel_specific_stop_orders: fetch response status={response.status_code}, text={response.text}")
+        data = response.json()
+        logging.debug(f"cancel_specific_stop_orders: fetch orders for {market}, response={data}")
+        if data.get("code") != 0 or "data" not in data:
+            return [{"code": -1, "message": f"Failed to fetch stop orders: {data.get('message')}"}]
+        results = []
+        for order in data["data"]:
+            stop_id = order.get("stop_id")
+            if not stop_id:
+                logging.warning(f"No stop_id found for order in {market}: {order}")
+                continue
+            cancel_path = "/v2/futures/cancel-stop-order"
+            cancel_body = {"market": market, "market_type": "FUTURES", "stop_id": stop_id}
+            cancel_body_json = json.dumps(cancel_body, sort_keys=True, separators=(',', ':'))
+            cancel_signature, cancel_timestamp = sign("POST", cancel_path, {}, API_SECRET, cancel_body_json)
+            cancel_headers = coinex_headers(cancel_signature, cancel_timestamp)
+            cancel_response = requests.post(BASE_URL + cancel_path, headers=cancel_headers, data=cancel_body_json)
+            cancel_result = cancel_response.json()
+            logging.debug(f"cancel_specific_stop_orders: stop_id={stop_id}, response={cancel_result}")
+            results.append(cancel_result)
+        return results
+    except Exception as e:
+        logging.error(f"cancel_specific_stop_orders: error for {market}: {e}")
+        return [{"code": -1, "message": f"Failed to cancel specific stop orders: {e}"}]
+
+def place_futures_order(market, side, amount, leverage, price=None, order_type="market"):
+    """
+    Place a live futures order.
+    side: "buy", "sell" (buy for open long/close short, sell for open short/close long)
+    """
+    from .coinex_helpers import get_market_info  # To avoid circular import
+    path = "/v2/futures/order"
+    method = "POST"
+    query_params = {}
+    body_data = {
+        "market": market,
+        "market_type": "FUTURES",
+        "side": side,
+        "type": order_type,
+        "amount": str(round(amount, get_market_info(market))),
+        "leverage": str(leverage),
+    }
+    if price is not None:
+        body_data["price"] = str(price)
+    body_json = json.dumps(body_data, sort_keys=True, separators=(',', ':'))
+    signature, timestamp = sign(method, path, query_params, API_SECRET, body=body_json)
+    headers = coinex_headers(signature, timestamp)
+    url = BASE_URL + path
+    response = requests.post(url, headers=headers, data=body_json)
+    try:
+        return response.json()
+    except Exception:
+        return {"error": response.text}

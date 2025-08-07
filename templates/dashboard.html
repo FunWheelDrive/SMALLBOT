@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - CoinBot</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <style>
+        body {
+            font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 20px;
+            background-color: #1a202c;
+            color: #e2e8f0;
+            font-size: 16px;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background-color: #2d3748;
+            border-bottom: 1px solid #4a5568;
+            border-radius: 8px;
+            /* --- GOLD BORDER & SHADOW ADDED --- */
+            border: 2.5px solid #f0b90b;
+            box-shadow: 0 4px 24px 0 #f0b90b44, 0 1.5px 6px 0 #0005;
+        }
+        header img {
+            width: 400px; /* 20% smaller than before */
+            height: auto;
+            margin-right: 15px;
+        }
+        .btc-price-custom {
+            font-size: 1.5em;      /* 50% bigger than default */
+            font-weight: bold;
+            color: #F7931A;        /* Official Bitcoin orange */
+            margin-left: 12px;
+        }
+        .container {
+            max-width: 1200px;
+            background-color: #2d3748;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            /* --- ADDED GOLD BORDER AND SHADOW --- */
+            border: 2.5px solid #f0b90b;
+            box-shadow: 0 4px 24px 0 #f0b90b44, 0 1.5px 6px 0 #0005;
+        }
+        h2 {
+            color: #f0b90b;
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: 24px;
+            /* Add shadow for bot title only if you want */
+            text-shadow: 0 2px 10px #f0b90b44, 0 1px 2px #0006;
+        }
+        p {
+            font-size: 16px;
+            font-weight: 500;
+        }
+        label {
+            color: #e2e8f0;
+            font-weight: 600;
+        }
+        .btn-primary {
+            background-color: #f0b90b;
+            border-color: #f0b90b;
+            color: #1a202c;
+            font-weight: 500;
+        }
+        .btn-primary:hover {
+            background-color: #d4a017;
+            border-color: #d4a017;
+        }
+        .btn-secondary {
+            background-color: #4a5568;
+            border-color: #4a5568;
+            color: #e2e8f0;
+            font-weight: 500;
+        }
+        .btn-secondary:hover {
+            background-color: #718096;
+            border-color: #718096;
+        }
+        .positive { color: #28a745; }
+        .negative { color: #dc3545; }
+        .neutral { color: #e2e8f0; }
+        a { color: #f0b90b; font-weight: 500; }
+        a:hover { color: #d4a017; text-decoration: none; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            /* --- ADDED GOLD BORDER AND SHADOW TO TABLES --- */
+            border: 1.8px solid #f0b90b !important;
+            box-shadow: 0 2px 14px 0 #f0b90b33, 0 1px 3px #0005;
+        }
+        th, td {
+            border: 1px solid #4a5568;
+            padding: 10px;
+            text-align: right;
+            color: #e2e8f0;
+            font-size: 14px;
+        }
+        th {
+            background-color: #2d3748;
+            text-align: left;
+            font-weight: 600;
+        }
+        td {
+            background-color: #2d3748;
+        }
+        .nav-tabs {
+            border-bottom: 1px solid #4a5568;
+        }
+        .nav-tabs .nav-item {
+            margin-right: 5px;
+        }
+        .nav-tabs .nav-link {
+            color: #e2e8f0;
+            background-color: #2d3748;
+            border: 1px solid #4a5568;
+            border-radius: 4px;
+            padding: 10px 15px;
+            width: 130px !important;    /* Force all tabs same size */
+            min-width: 130px !important;
+            max-width: 130px !important;
+            text-align: center !important;
+            font-weight: 500;
+            display: inline-block;
+        }
+        .nav-tabs .nav-link.active {
+            color: #f0b90b;
+            background-color: #4a5568;
+            border-bottom: 2px solid #f0b90b;
+        }
+        .nav-tabs .nav-link:hover {
+            color: #d4a017;
+            border-bottom: 2px solid #d4a017;
+        }
+        .vpn-enabled { color: #28a745; }
+        .vpn-disabled { color: #dc3545; }
+    </style>
+</head>
+<body>
+    <header>
+        <div style="display: flex; align-items: center;">
+            <img src="/static/COINBO.png" alt="CoinBot Logo">
+            <span class="btc-price-custom">
+            Bitcoin:
+            {% if btc_price is not none and btc_price|float > 0 %}
+                ${{ btc_price|round(2) }}
+            {% else %}
+                N/A
+            {% endif %}
+            </span>
+        </div>
+        <div>
+            <span class="{{ 'vpn-enabled' if vpn_enabled else 'vpn-disabled' }}">
+                VPN: {% if vpn_enabled %}ENABLED{% else %}DISABLED{% endif %}
+                ({{ vpn_location|default('Unknown') }})
+            </span>
+        </div>
+        {% if session.get('settings_auth') %}
+            <a href="{{ url_for('settings_logout') }}">Logout</a>
+        {% endif %}
+    </header>
+
+    <div class="container">
+        <nav>
+            <ul class="nav nav-tabs">
+                {% for bot_id, bot in bots.items() %}
+                    <li class="nav-item">
+                        <a class="nav-link {{ 'active' if active == bot_id else '' }}" href="{{ url_for('dashboard', active=bot_id) }}">{{ bot.name }}</a>
+                    </li>
+                {% endfor %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('live_trading') }}">Live Trading</a>
+                </li>
+            </ul>
+        </nav>
+        
+        <!-- Extra vertical spacing below tabs -->
+        <div style="height: 36px;"></div>
+        
+        <!-- Bot Title, patched to remove (1.0) and only show Coinbot 1.0 etc -->
+        <h2>
+            {% if active == '1.0' %}
+                Coinbot 1.0
+            {% elif active == '2.0' %}
+                Coinbot 2.0
+            {% elif active == '3.0' %}
+                Coinbot 3.0
+            {% elif active == 'live' %}
+                Live Trading
+            {% else %}
+                {{ dashboard.bot.name }}
+            {% endif %}
+        </h2>
+
+        <p>Equity: ${{ dashboard.equity|round(2) }}</p>
+
+        <p>Available: ${{ dashboard.available_cash|round(2) }}</p>
+
+        <p>
+            Daily P/L: {{ daily_pl|round(2) }}%
+            <span style="color: {{ kill_switch_color }};">
+                (Kill Switch: {{ kill_switch_status }})
+            </span>
+        </p>
+
+        <p>P/L: ${{ dashboard.total_pl|round(2) }}</p>
+
+        <a href="{{ url_for('settings', bot=active) }}">Settings</a>
+
+        <h2>Open Positions</h2>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Symbol</th>
+		    <th>Side</th>
+                    <th>Volume</th>
+                    <th>Entry</th>
+                    <th>Current</th>
+                    <th>Lev</th>
+                    <th>Margin</th>
+                    <th>Pos. Size</th>
+                    <th>P/L</th>
+                    <th>SL%</th>
+                    <th>SL Price</th>
+                    <th>TP%</th>
+                    <th>TP Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{ dashboard.positions_html|safe }}
+            </tbody>
+        </table>
+
+        <h2>Trade Log</h2>
+        <ul class="nav nav-tabs">
+            {% set today = now.strftime('%Y-%m-%d') %}
+            {% for i in range(15) %}
+                {% set date = (now - datetime.timedelta(days=i)).strftime('%Y-%m-%d') %}
+                <li class="nav-item">
+                    <a class="nav-link {{ 'active' if i == 0 else '' }}" data-toggle="tab" href="#day-{{ date }}">{{ 'Today' if i == 0 else 'Yesterday' if i == 1 else (now - datetime.timedelta(days=i)).strftime('%b %d, %Y') }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+        <div class="tab-content">
+            {% for i in range(15) %}
+                {% set date = (now - datetime.timedelta(days=i)).strftime('%Y-%m-%d') %}
+                <div id="day-{{ date }}" class="tab-pane fade {{ 'show active' if i == 0 else '' }}">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Symbol</th>
+                                <th>Action</th>
+                                <th>Reason</th>
+                                <th>Volume</th>
+                                <th>Entry</th>
+                                <th>Exit</th>
+                                <th>Leverage</th>
+                                <th>P/L $</th>
+                                <th>P/L %</th>
+                                <th>Bot</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for entry in trade_log|reverse %}
+                                {% if entry.time.startswith(date) %}
+                                    <tr>
+                                        <td>{{ entry.time }}</td>
+                                        <td>{{ entry.symbol }}</td>
+                                        <td>{{ entry.action }}</td>
+                                        <td>{{ entry.reason|default('-') }}</td>
+                                        <td>{{ entry.volume|default('-')|format_volume }}</td>
+                                        <td>{{ entry.entry|default('-')|format_price }}</td>
+                                        <td>{{ entry.exit|default('-')|format_price }}</td>
+                                        <td>{{ entry.leverage|default('-') }}x</td>
+                                        <td>{{ entry.profit|default('-')|format_profit }}</td>
+                                        <td>{{ entry.profit_pct|default('-') }}%</td>
+                                        <td>{{ entry.bot }}</td>
+                                    </tr>
+                                {% endif %}
+                            {% else %}
+                                <tr><td colspan="11">No trades for {{ date }}</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+    <!-- Bootstrap, Popper.js, and jQuery for tabbed trade logs to work -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" crossorigin="anonymous"></script>
+</body>
+</html>

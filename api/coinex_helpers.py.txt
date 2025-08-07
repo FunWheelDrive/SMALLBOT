@@ -1,0 +1,29 @@
+# api/coinex_helpers.py
+import requests
+import logging
+from .coinex_sign import sign, coinex_headers, API_SECRET, API_KEY
+
+BASE_URL = "https://api.coinex.com"
+
+def get_market_info(symbol):
+    """
+    Fetch market info for a symbol to get amount precision.
+    Returns amount_precision (int) or default 6 on error.
+    """
+    path = "/v2/market/info"
+    method = "GET"
+    query_params = {"market": symbol}
+    params_str = '&'.join([f"{k}={query_params[k]}" for k in sorted(query_params)])
+    signature, timestamp = sign(method, path, query_params, API_SECRET)
+    headers = coinex_headers(signature, timestamp)
+    url = BASE_URL + path + "?" + params_str
+    try:
+        response = requests.get(url, headers=headers)
+        data = response.json()
+        if data.get("code") == 0 and "data" in data:
+            for market in data["data"]:
+                if market.get("market") == symbol:
+                    return int(market.get("amount_precision", 6))
+    except Exception as e:
+        logging.error(f"Error fetching market info for {symbol}: {e}")
+    return 6

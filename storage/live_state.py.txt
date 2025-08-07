@@ -1,0 +1,20 @@
+# storage/live_state.py
+
+import os
+import json
+from config import DATA_DIR
+from threading import Lock
+
+file_lock = Lock()
+LIVE_STATE_FILE = os.path.join(DATA_DIR, "live_trading_state.json")
+
+def load_live_trading_state():
+    if not os.path.exists(LIVE_STATE_FILE):
+        return {}
+    with file_lock, open(LIVE_STATE_FILE, "r") as f:
+        return json.load(f)
+
+def save_live_trading_state(state):
+    os.makedirs(DATA_DIR, exist_ok=True)
+    with file_lock, open(LIVE_STATE_FILE, "w") as f:
+        json.dump(state, f, indent=2)

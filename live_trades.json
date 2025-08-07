@@ -1,0 +1,3976 @@
+[
+  {
+    "time": "2025-08-02 00:13:11",
+    "bot": "1.0",
+    "action": "buy",
+    "symbol": "BTCUSDT",
+    "status": "live_sent"
+  },
+  {
+    "time": "2025-08-02 00:15:03",
+    "bot": "2.0",
+    "action": "sell",
+    "symbol": "PEPEUSD",
+    "status": "live_sent"
+  },
+  {
+    "time": "2025-08-02 00:16:02",
+    "bot": "1.0",
+    "action": "sell",
+    "symbol": "PEPEUSD",
+    "status": "live_sent"
+  },
+  {
+    "time": "2025-08-02 00:20:04",
+    "bot": "2.0",
+    "action": "sell",
+    "symbol": "PEPEUSD",
+    "status": "live_sent"
+  },
+  {
+    "time": "2025-08-02 00:20:07",
+    "bot": "2.0",
+    "action": "buy",
+    "symbol": "DOGEUSDT",
+    "status": "live_sent"
+  },
+  {
+    "time": "2025-08-02 00:20:23",
+    "bot": "2.0",
+    "action": "buy",
+    "symbol": "SOLUSDT",
+    "status": "live_sent"
+  },
+  {
+    "time": "2025-08-02 00:21:10",
+    "bot": "2.0",
+    "action": "buy",
+    "symbol": "ETHUSDT",
+    "status": "live_sent"
+  },
+  {
+    "time": "2025-08-02 00:25:03",
+    "bot": "2.0",
+    "action": "buy",
+    "symbol": "ADAUSDT",
+    "status": "live_sent"
+  },
+  {
+    "time": "2025-08-02 00:25:09",
+    "bot": "2.0",
+    "action": "buy",
+    "symbol": "SOLUSDT",
+    "status": "live_sent"
+  },
+  {
+    "time": "2025-08-02 00:26:35",
+    "bot": "2.0",
+    "action": "buy",
+    "symbol": "DOGEUSDT",
+    "status": "live_sent"
+  },
+  {
+    "time": "2025-08-03 16:57:57 MDT",
+    "action": "buy",
+    "symbol": "BTCUSDT",
+    "status": "live_sent",
+    "volume": 0.000228,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.0002",
+        "client_id": "",
+        "created_at": 1754261870633,
+        "fee": "0.01143177",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.0002",
+        "filled_value": "22.86355",
+        "last_filled_amount": "0.0002",
+        "last_filled_price": "114317.75",
+        "maker_fee_rate": "0",
+        "market": "BTCUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179449427478,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754261870633
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179449431818
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179449432768
+      },
+      "message": "OK"
+    },
+    "tp_price": 117179.21,
+    "sl_price": 113177.97,
+    "bot": "Coinbot 1.0"
+  },
+  {
+    "time": "2025-08-03 17:02:18 MDT",
+    "action": "buy",
+    "symbol": "XRPUSDT",
+    "status": "live_sent",
+    "volume": 8.387615,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "8",
+        "client_id": "",
+        "created_at": 1754262131572,
+        "fee": "0.0117872",
+        "fee_ccy": "USDT",
+        "filled_amount": "8",
+        "filled_value": "23.5744",
+        "last_filled_amount": "8",
+        "last_filled_price": "2.9468",
+        "maker_fee_rate": "0",
+        "market": "XRPUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179449602931,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754262131572
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179449605655
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179449607436
+      },
+      "message": "OK"
+    },
+    "tp_price": 3.02,
+    "sl_price": 2.92,
+    "bot": "Coinbot 1.0"
+  },
+  {
+    "time": "2025-08-03 18:52:47 MDT",
+    "action": "buy",
+    "symbol": "BTCUSDT",
+    "status": "live_sent",
+    "volume": 0.000204,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.0002",
+        "client_id": "",
+        "created_at": 1754268760451,
+        "fee": "0.01148455",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.0002",
+        "filled_value": "22.969116",
+        "last_filled_amount": "0.0002",
+        "last_filled_price": "114845.58",
+        "maker_fee_rate": "0",
+        "market": "BTCUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179455510698,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754268760451
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179455515937
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179455518113
+      },
+      "message": "OK"
+    },
+    "tp_price": 117710.55,
+    "sl_price": 113691.16,
+    "bot": "Coinbot 1.0"
+  },
+  {
+    "time": "2025-08-03 18:56:27 MDT",
+    "action": "buy",
+    "symbol": "XRPUSDT",
+    "status": "live_sent",
+    "volume": 7.415316,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "7",
+        "client_id": "",
+        "created_at": 1754268980797,
+        "fee": "0.010542",
+        "fee_ccy": "USDT",
+        "filled_amount": "7",
+        "filled_value": "21.084",
+        "last_filled_amount": "7",
+        "last_filled_price": "3.012",
+        "maker_fee_rate": "0",
+        "market": "XRPUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179455740719,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754268980797
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179455743729
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179455745378
+      },
+      "message": "OK"
+    },
+    "tp_price": 3.08,
+    "sl_price": 2.98,
+    "bot": "Coinbot 1.0"
+  },
+  {
+    "time": "2025-08-03 18:59:35 MDT",
+    "action": "sell",
+    "symbol": "BTCUSDT",
+    "status": "live_sent",
+    "volume": 0.0002,
+    "leverage": "5",
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.0002",
+        "client_id": "",
+        "created_at": 1754269172741,
+        "fee": "0.01148838",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.0002",
+        "filled_value": "22.97676",
+        "last_filled_amount": "0.0002",
+        "last_filled_price": "114883.8",
+        "maker_fee_rate": "0",
+        "market": "BTCUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179455955170,
+        "price": "0",
+        "realized_pnl": "0.007644",
+        "side": "sell",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754269172742
+      },
+      "message": "OK"
+    },
+    "take_profit": null,
+    "stop_loss": null,
+    "tp_price": 117716.72,
+    "sl_price": 113697.12,
+    "bot": "Coinbot 1.0",
+    "pnl": 0.005532000000000699,
+    "margin": 4.5938232
+  },
+  {
+    "time": "2025-08-03 19:11:06 MDT",
+    "action": "buy",
+    "symbol": "BTCUSDT",
+    "status": "live_sent",
+    "volume": 0.000195,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.0001",
+        "client_id": "",
+        "created_at": 1754269859804,
+        "fee": "0.00573786",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.0001",
+        "filled_value": "11.475729",
+        "last_filled_amount": "0.0001",
+        "last_filled_price": "114757.29",
+        "maker_fee_rate": "0",
+        "market": "BTCUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179456830410,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754269859804
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179456836222
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179456838524
+      },
+      "message": "OK"
+    },
+    "tp_price": 117615.24,
+    "sl_price": 113599.11,
+    "bot": "Coinbot 1.0"
+  },
+  {
+    "time": "2025-08-03 19:17:34 MDT",
+    "action": "sell",
+    "symbol": "BTCUSDT",
+    "status": "live_sent",
+    "volume": 0.0001,
+    "leverage": "5",
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.0001",
+        "client_id": "",
+        "created_at": 1754270251554,
+        "fee": "0.00573501",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.0001",
+        "filled_value": "11.470035",
+        "last_filled_amount": "0.0001",
+        "last_filled_price": "114700.35",
+        "maker_fee_rate": "0",
+        "market": "BTCUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179457236497,
+        "price": "0",
+        "realized_pnl": "-0.005694",
+        "side": "sell",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754270251554
+      },
+      "message": "OK"
+    },
+    "take_profit": null,
+    "stop_loss": null,
+    "tp_price": 117626.22,
+    "sl_price": 113609.72,
+    "bot": "Coinbot 1.0",
+    "pnl": -0.006025999999999476,
+    "margin": 2.2951458
+  },
+  {
+    "time": "2025-08-03 19:18:05 MDT",
+    "action": "sell",
+    "symbol": "XRPUSDT",
+    "status": "live_sent",
+    "volume": 7.0,
+    "leverage": "5",
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "7",
+        "client_id": "",
+        "created_at": 1754270282741,
+        "fee": "0.0105539",
+        "fee_ccy": "USDT",
+        "filled_amount": "7",
+        "filled_value": "21.1078",
+        "last_filled_amount": "7",
+        "last_filled_price": "3.0154",
+        "maker_fee_rate": "0",
+        "market": "XRPUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179457265072,
+        "price": "0",
+        "realized_pnl": "0.26721333",
+        "side": "sell",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754270282741
+      },
+      "message": "OK"
+    },
+    "take_profit": null,
+    "stop_loss": null,
+    "tp_price": 3.05,
+    "sl_price": 2.95,
+    "bot": "Coinbot 1.0",
+    "pnl": 0.26931333333333196,
+    "margin": 4.169984
+  },
+  {
+    "time": "2025-08-04 01:43:15 MDT",
+    "action": "buy",
+    "symbol": "BTCUSDT",
+    "status": "live_sent",
+    "volume": 0.000228,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.0002",
+        "client_id": "",
+        "created_at": 1754293387283,
+        "fee": "0.011463",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.0002",
+        "filled_value": "22.926",
+        "last_filled_amount": "0.0002",
+        "last_filled_price": "114630",
+        "maker_fee_rate": "0",
+        "market": "BTCUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179472680986,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754293387283
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179472682517
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179472683283
+      },
+      "message": "OK"
+    },
+    "tp_price": 117533.34,
+    "sl_price": 113520.0,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-04 02:08:32 MDT",
+    "action": "sell",
+    "symbol": "BTCUSDT",
+    "status": "live_sent",
+    "volume": 0.0002,
+    "leverage": "5",
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.0002",
+        "client_id": "",
+        "created_at": 1754294907433,
+        "fee": "0.01146626",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.0002",
+        "filled_value": "22.932538",
+        "last_filled_amount": "0.0002",
+        "last_filled_price": "114662.69",
+        "maker_fee_rate": "0",
+        "market": "BTCUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179473714618,
+        "price": "0",
+        "realized_pnl": "0.006538",
+        "side": "sell",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754294907433
+      },
+      "message": "OK"
+    },
+    "take_profit": null,
+    "stop_loss": null,
+    "tp_price": 117495.75,
+    "sl_price": 113483.7,
+    "bot": "Coinbot 2.0",
+    "pnl": 0.01,
+    "margin": 4.5852
+  },
+  {
+    "time": "2025-08-04 13:25:22 MDT",
+    "action": "buy",
+    "symbol": "SOLUSDT",
+    "status": "live_sent",
+    "volume": 0.157493,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.15",
+        "client_id": "",
+        "created_at": 1754335513888,
+        "fee": "0.01245375",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.15",
+        "filled_value": "24.9075",
+        "last_filled_amount": "0.15",
+        "last_filled_price": "166.05",
+        "maker_fee_rate": "0",
+        "market": "SOLUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179509991109,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754335513888
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179509994387
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179509995843
+      },
+      "message": "OK"
+    },
+    "tp_price": 170.16,
+    "sl_price": 164.35,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-04 13:32:39 MDT",
+    "action": "buy",
+    "symbol": "SOLUSDT",
+    "status": "live_sent",
+    "volume": 0.15009,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.15",
+        "client_id": "",
+        "created_at": 1754335951225,
+        "fee": "0.0124425",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.15",
+        "filled_value": "24.885",
+        "last_filled_amount": "0.15",
+        "last_filled_price": "165.9",
+        "maker_fee_rate": "0",
+        "market": "SOLUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179510309106,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754335951225
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179510311974
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179510313732
+      },
+      "message": "OK"
+    },
+    "tp_price": 170.02,
+    "sl_price": 164.21,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-04 13:35:27 MDT",
+    "action": "buy",
+    "symbol": "SOLUSDT",
+    "status": "live_sent",
+    "volume": 0.142803,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.14",
+        "client_id": "",
+        "created_at": 1754336117404,
+        "fee": "0.0115927",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.14",
+        "filled_value": "23.1854",
+        "last_filled_amount": "0.14",
+        "last_filled_price": "165.61",
+        "maker_fee_rate": "0",
+        "market": "SOLUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179510445074,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754336117404
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179510449342
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179510450883
+      },
+      "message": "OK"
+    },
+    "tp_price": 169.74,
+    "sl_price": 163.94,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-04 13:41:32 MDT",
+    "action": "buy",
+    "symbol": "SOLUSDT",
+    "status": "live_sent",
+    "volume": 0.13608,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.13",
+        "client_id": "",
+        "created_at": 1754336483626,
+        "fee": "0.01073865",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.13",
+        "filled_value": "21.4773",
+        "last_filled_amount": "0.13",
+        "last_filled_price": "165.21",
+        "maker_fee_rate": "0",
+        "market": "SOLUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179510767096,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754336483626
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179510769690
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179510770499
+      },
+      "message": "OK"
+    },
+    "tp_price": 169.37,
+    "sl_price": 163.59,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-04 13:50:29 MDT",
+    "action": "buy",
+    "symbol": "AVAXUSDT",
+    "status": "live_sent",
+    "volume": 0.960665,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.9",
+        "client_id": "",
+        "created_at": 1754337020394,
+        "fee": "0.01003963",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.9",
+        "filled_value": "20.07927",
+        "last_filled_amount": "0.9",
+        "last_filled_price": "22.3103",
+        "maker_fee_rate": "0",
+        "market": "AVAXUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179511163597,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754337020394
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179511167769
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179511169097
+      },
+      "message": "OK"
+    },
+    "tp_price": 22.84,
+    "sl_price": 22.06,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-04 13:53:48 MDT",
+    "action": "buy",
+    "symbol": "SOLUSDT",
+    "status": "live_sent",
+    "volume": 0.123159,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.12",
+        "client_id": "",
+        "created_at": 1754337220197,
+        "fee": "0.009945",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.12",
+        "filled_value": "19.89",
+        "last_filled_amount": "0.12",
+        "last_filled_price": "165.75",
+        "maker_fee_rate": "0",
+        "market": "SOLUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179511312811,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754337220197
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179511316936
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179511318010
+      },
+      "message": "OK"
+    },
+    "tp_price": 169.78,
+    "sl_price": 163.98,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-04 14:25:51 MDT",
+    "action": "sell",
+    "symbol": "SOLUSDT",
+    "status": "live_sent",
+    "volume": 0.69,
+    "leverage": "5",
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.69",
+        "client_id": "",
+        "created_at": 1754339146845,
+        "fee": "0.05734935",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.69",
+        "filled_value": "114.6987",
+        "last_filled_amount": "0.69",
+        "last_filled_price": "166.23",
+        "maker_fee_rate": "0",
+        "market": "SOLUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179512920126,
+        "price": "0",
+        "realized_pnl": "0.3535",
+        "side": "sell",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754339146845
+      },
+      "message": "OK"
+    },
+    "take_profit": null,
+    "stop_loss": null,
+    "tp_price": 169.86,
+    "sl_price": 164.06,
+    "bot": "Coinbot 2.0",
+    "pnl": 0.31,
+    "margin": 22.87504
+  },
+  {
+    "time": "2025-08-04 14:35:33 MDT",
+    "action": "sell",
+    "symbol": "AVAXUSDT",
+    "status": "live_sent",
+    "volume": 0.9,
+    "leverage": "5",
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.9",
+        "client_id": "",
+        "created_at": 1754339729524,
+        "fee": "0.01014817",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.9",
+        "filled_value": "20.29635",
+        "last_filled_amount": "0.9",
+        "last_filled_price": "22.5515",
+        "maker_fee_rate": "0",
+        "market": "AVAXUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179513422684,
+        "price": "0",
+        "realized_pnl": "0.21708",
+        "side": "sell",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754339729524
+      },
+      "message": "OK"
+    },
+    "take_profit": null,
+    "stop_loss": null,
+    "tp_price": 22.87,
+    "sl_price": 22.09,
+    "bot": "Coinbot 2.0",
+    "pnl": 0.2165,
+    "margin": 4.027284
+  },
+  {
+    "time": "2025-08-05 08:15:29 MDT",
+    "action": "buy",
+    "symbol": "SOLUSDT",
+    "status": "live_sent",
+    "volume": 0.158465,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.15",
+        "client_id": "",
+        "created_at": 1754403318702,
+        "fee": "0.01242525",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.15",
+        "filled_value": "24.8505",
+        "last_filled_amount": "0.15",
+        "last_filled_price": "165.67",
+        "maker_fee_rate": "0",
+        "market": "SOLUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179564802674,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754403318702
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179564810331
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179564814577
+      },
+      "message": "OK"
+    },
+    "tp_price": 169.82,
+    "sl_price": 164.02,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 08:20:30 MDT",
+    "action": "buy",
+    "symbol": "PEPEUSDT",
+    "status": "live_sent",
+    "volume": 2454006.846521,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "2454006",
+        "client_id": "",
+        "created_at": 1754403620734,
+        "fee": "0.01251898",
+        "fee_ccy": "USDT",
+        "filled_amount": "2454006",
+        "filled_value": "25.0379778174",
+        "last_filled_amount": "2454006",
+        "last_filled_price": "0.0000102029",
+        "maker_fee_rate": "0",
+        "market": "PEPEUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179565317227,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754403620734
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 3640,
+      "data": {},
+      "message": "Order type and price not match, type of limit order price required, other not required"
+    },
+    "stop_loss": {
+      "code": 3640,
+      "data": {},
+      "message": "Order type and price not match, type of limit order price required, other not required"
+    },
+    "tp_price": 0.0,
+    "sl_price": 0.0,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 08:20:41 MDT",
+    "action": "buy",
+    "symbol": "SOLUSDT",
+    "status": "live_sent",
+    "volume": 0.14384,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.14",
+        "client_id": "",
+        "created_at": 1754403631558,
+        "fee": "0.0115661",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.14",
+        "filled_value": "23.1322",
+        "last_filled_amount": "0.14",
+        "last_filled_price": "165.23",
+        "maker_fee_rate": "0",
+        "market": "SOLUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179565331241,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754403631558
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179565339238
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 3008,
+      "data": {},
+      "message": "service too busy"
+    },
+    "tp_price": 169.24,
+    "sl_price": 163.46,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 08:20:42 MDT",
+    "action": "buy",
+    "symbol": "ADAUSDT",
+    "status": "live_sent",
+    "volume": 32.511156,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "32",
+        "client_id": "",
+        "created_at": 1754403631294,
+        "fee": "0.0116912",
+        "fee_ccy": "USDT",
+        "filled_amount": "32",
+        "filled_value": "23.3824",
+        "last_filled_amount": "32",
+        "last_filled_price": "0.7307",
+        "maker_fee_rate": "0",
+        "market": "ADAUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179565330946,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754403631294
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179565338874
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179565345600
+      },
+      "message": "OK"
+    },
+    "tp_price": 0.75,
+    "sl_price": 0.72,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 08:20:44 MDT",
+    "action": "buy",
+    "symbol": "DOGEUSDT",
+    "status": "live_sent",
+    "volume": 118.413072,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "118",
+        "client_id": "",
+        "created_at": 1754403632874,
+        "fee": "0.0118328",
+        "fee_ccy": "USDT",
+        "filled_amount": "118",
+        "filled_value": "23.665608",
+        "last_filled_amount": "118",
+        "last_filled_price": "0.200556",
+        "maker_fee_rate": "0",
+        "market": "DOGEUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179565332933,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754403632874
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179565343592
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179565348988
+      },
+      "message": "OK"
+    },
+    "tp_price": 0.21,
+    "sl_price": 0.2,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 08:25:40 MDT",
+    "action": "buy",
+    "symbol": "PEPEUSDT",
+    "status": "live_sent",
+    "volume": 2114063.907836,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "2114063",
+        "client_id": "",
+        "created_at": 1754403931386,
+        "fee": "0.01073827",
+        "fee_ccy": "USDT",
+        "filled_amount": "2114063",
+        "filled_value": "21.4765546107",
+        "last_filled_amount": "2114063",
+        "last_filled_price": "0.0000101589",
+        "maker_fee_rate": "0",
+        "market": "PEPEUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179565859663,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754403931386
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 3640,
+      "data": {},
+      "message": "Order type and price not match, type of limit order price required, other not required"
+    },
+    "stop_loss": {
+      "code": 3640,
+      "data": {},
+      "message": "Order type and price not match, type of limit order price required, other not required"
+    },
+    "tp_price": 0.0,
+    "sl_price": 0.0,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 08:30:37 MDT",
+    "action": "buy",
+    "symbol": "PEPEUSDT",
+    "status": "live_sent",
+    "volume": 2002382.475741,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "2002382",
+        "client_id": "",
+        "created_at": 1754404228428,
+        "fee": "0.01016879",
+        "fee_ccy": "USDT",
+        "filled_amount": "2002382",
+        "filled_value": "20.3375932594",
+        "last_filled_amount": "2002382",
+        "last_filled_price": "0.0000101567",
+        "maker_fee_rate": "0",
+        "market": "PEPEUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179566353928,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754404228428
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 3640,
+      "data": {},
+      "message": "Order type and price not match, type of limit order price required, other not required"
+    },
+    "stop_loss": {
+      "code": 3640,
+      "data": {},
+      "message": "Order type and price not match, type of limit order price required, other not required"
+    },
+    "tp_price": 0.0,
+    "sl_price": 0.0,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 08:30:38 MDT",
+    "action": "buy",
+    "symbol": "SOLUSDT",
+    "status": "live_sent",
+    "volume": 0.123571,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.12",
+        "client_id": "",
+        "created_at": 1754404229485,
+        "fee": "0.0098808",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.12",
+        "filled_value": "19.7616",
+        "last_filled_amount": "0.12",
+        "last_filled_price": "164.68",
+        "maker_fee_rate": "0",
+        "market": "SOLUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179566355446,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754404229485
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179566361828
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179566365650
+      },
+      "message": "OK"
+    },
+    "tp_price": 168.71,
+    "sl_price": 162.95,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 08:30:38 MDT",
+    "action": "buy",
+    "symbol": "DOGEUSDT",
+    "status": "live_sent",
+    "volume": 101.900767,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "101",
+        "client_id": "",
+        "created_at": 1754404229697,
+        "fee": "0.0100803",
+        "fee_ccy": "USDT",
+        "filled_amount": "101",
+        "filled_value": "20.16061",
+        "last_filled_amount": "101",
+        "last_filled_price": "0.19961",
+        "maker_fee_rate": "0",
+        "market": "DOGEUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179566355722,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754404229697
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179566362482
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179566366970
+      },
+      "message": "OK"
+    },
+    "tp_price": 0.2,
+    "sl_price": 0.2,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 08:35:31 MDT",
+    "action": "buy",
+    "symbol": "SOLUSDT",
+    "status": "live_sent",
+    "volume": 0.105265,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.1",
+        "client_id": "",
+        "created_at": 1754404522823,
+        "fee": "0.0082265",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.1",
+        "filled_value": "16.453",
+        "last_filled_amount": "0.1",
+        "last_filled_price": "164.53",
+        "maker_fee_rate": "0",
+        "market": "SOLUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179566850180,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754404522823
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179566855476
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179566858355
+      },
+      "message": "OK"
+    },
+    "tp_price": 168.64,
+    "sl_price": 162.88,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 08:35:40 MDT",
+    "action": "buy",
+    "symbol": "DOGEUSDT",
+    "status": "live_sent",
+    "volume": 82.745919,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "82",
+        "client_id": "",
+        "created_at": 1754404531504,
+        "fee": "0.00817166",
+        "fee_ccy": "USDT",
+        "filled_amount": "82",
+        "filled_value": "16.343338",
+        "last_filled_amount": "82",
+        "last_filled_price": "0.199309",
+        "maker_fee_rate": "0",
+        "market": "DOGEUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179566861624,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754404531504
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179566868644
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179566872043
+      },
+      "message": "OK"
+    },
+    "tp_price": 0.2,
+    "sl_price": 0.2,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 08:35:41 MDT",
+    "action": "buy",
+    "symbol": "ADAUSDT",
+    "status": "live_sent",
+    "volume": 22.744859,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "22",
+        "client_id": "",
+        "created_at": 1754404532982,
+        "fee": "0.0079805",
+        "fee_ccy": "USDT",
+        "filled_amount": "22",
+        "filled_value": "15.961",
+        "last_filled_amount": "22",
+        "last_filled_price": "0.7255",
+        "maker_fee_rate": "0",
+        "market": "ADAUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179566864529,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754404532982
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179566871046
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179566874447
+      },
+      "message": "OK"
+    },
+    "tp_price": 0.74,
+    "sl_price": 0.72,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 08:35:42 MDT",
+    "action": "buy",
+    "symbol": "PEPEUSDT",
+    "status": "live_sent",
+    "volume": 1623161.921738,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "1623161",
+        "client_id": "",
+        "created_at": 1754404532977,
+        "fee": "0.00825166",
+        "fee_ccy": "USDT",
+        "filled_amount": "1623161",
+        "filled_value": "16.5033271514",
+        "last_filled_amount": "1623161",
+        "last_filled_price": "0.0000101674",
+        "maker_fee_rate": "0",
+        "market": "PEPEUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179566864524,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754404532977
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 3640,
+      "data": {},
+      "message": "Order type and price not match, type of limit order price required, other not required"
+    },
+    "stop_loss": {
+      "code": 3640,
+      "data": {},
+      "message": "Order type and price not match, type of limit order price required, other not required"
+    },
+    "tp_price": 0.0,
+    "sl_price": 0.0,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 08:40:34 MDT",
+    "action": "buy",
+    "symbol": "ADAUSDT",
+    "status": "live_sent",
+    "volume": 19.315396,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "19",
+        "client_id": "",
+        "created_at": 1754404825432,
+        "fee": "0.00691125",
+        "fee_ccy": "USDT",
+        "filled_amount": "19",
+        "filled_value": "13.8225",
+        "last_filled_amount": "19",
+        "last_filled_price": "0.7275",
+        "maker_fee_rate": "0",
+        "market": "ADAUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179567295101,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754404825432
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179567301807
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179567305639
+      },
+      "message": "OK"
+    },
+    "tp_price": 0.75,
+    "sl_price": 0.72,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 08:40:36 MDT",
+    "action": "buy",
+    "symbol": "AVAXUSDT",
+    "status": "live_sent",
+    "volume": 0.639177,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.6",
+        "client_id": "",
+        "created_at": 1754404826660,
+        "fee": "0.00658533",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.6",
+        "filled_value": "13.17066",
+        "last_filled_amount": "0.6",
+        "last_filled_price": "21.9511",
+        "maker_fee_rate": "0",
+        "market": "AVAXUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179567296840,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754404826660
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179567303437
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179567307164
+      },
+      "message": "OK"
+    },
+    "tp_price": 22.53,
+    "sl_price": 21.76,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 08:43:21 MDT",
+    "action": "buy",
+    "symbol": "PEPEUSDT",
+    "status": "live_sent",
+    "volume": 1251188.114798,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "1251188",
+        "client_id": "",
+        "created_at": 1754404993163,
+        "fee": "0.00635115",
+        "fee_ccy": "USDT",
+        "filled_amount": "1251188",
+        "filled_value": "12.7023108136",
+        "last_filled_amount": "1251188",
+        "last_filled_price": "0.0000101522",
+        "maker_fee_rate": "0",
+        "market": "PEPEUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179567570588,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754404993163
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 3640,
+      "data": {},
+      "message": "Order type and price not match, type of limit order price required, other not required"
+    },
+    "stop_loss": {
+      "code": 3640,
+      "data": {},
+      "message": "Order type and price not match, type of limit order price required, other not required"
+    },
+    "tp_price": 0.0,
+    "sl_price": 0.0,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 08:45:42 MDT",
+    "action": "buy",
+    "symbol": "PEPEUSDT",
+    "status": "live_sent",
+    "volume": 1186728.841497,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "1186728",
+        "client_id": "",
+        "created_at": 1754405132485,
+        "fee": "0.00603302",
+        "fee_ccy": "USDT",
+        "filled_amount": "1186728",
+        "filled_value": "12.06605694",
+        "last_filled_amount": "1186728",
+        "last_filled_price": "0.0000101675",
+        "maker_fee_rate": "0",
+        "market": "PEPEUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179567785962,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754405132485
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 3640,
+      "data": {},
+      "message": "Order type and price not match, type of limit order price required, other not required"
+    },
+    "stop_loss": {
+      "code": 3640,
+      "data": {},
+      "message": "Order type and price not match, type of limit order price required, other not required"
+    },
+    "tp_price": 0.0,
+    "sl_price": 0.0,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 08:46:06 MDT",
+    "action": "buy",
+    "symbol": "ADAUSDT",
+    "status": "live_sent",
+    "volume": 15.821993,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "15",
+        "client_id": "",
+        "created_at": 1754405155512,
+        "fee": "0.00543675",
+        "fee_ccy": "USDT",
+        "filled_amount": "15",
+        "filled_value": "10.8735",
+        "last_filled_amount": "15",
+        "last_filled_price": "0.7249",
+        "maker_fee_rate": "0",
+        "market": "ADAUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179567833454,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754405155512
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179567842737
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179567847339
+      },
+      "message": "OK"
+    },
+    "tp_price": 0.74,
+    "sl_price": 0.72,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 08:46:30 MDT",
+    "action": "buy",
+    "symbol": "DOGEUSDT",
+    "status": "live_sent",
+    "volume": 54.930341,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "54",
+        "client_id": "",
+        "created_at": 1754405180468,
+        "fee": "0.00537232",
+        "fee_ccy": "USDT",
+        "filled_amount": "54",
+        "filled_value": "10.74465",
+        "last_filled_amount": "54",
+        "last_filled_price": "0.198975",
+        "maker_fee_rate": "0",
+        "market": "DOGEUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179567877427,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754405180468
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179567888036
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179567891762
+      },
+      "message": "OK"
+    },
+    "tp_price": 0.2,
+    "sl_price": 0.2,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 08:47:28 MDT",
+    "action": "buy",
+    "symbol": "SOLUSDT",
+    "status": "live_sent",
+    "volume": 0.063039,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.06",
+        "client_id": "",
+        "created_at": 1754405239883,
+        "fee": "0.0049365",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.06",
+        "filled_value": "9.873",
+        "last_filled_amount": "0.06",
+        "last_filled_price": "164.55",
+        "maker_fee_rate": "0",
+        "market": "SOLUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179567975791,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754405239883
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179567981706
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179567984696
+      },
+      "message": "OK"
+    },
+    "tp_price": 168.61,
+    "sl_price": 162.85,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 08:50:39 MDT",
+    "action": "buy",
+    "symbol": "PEPEUSDT",
+    "status": "live_sent",
+    "volume": 970558.720794,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "970558",
+        "client_id": "",
+        "created_at": 1754405430585,
+        "fee": "0.00494052",
+        "fee_ccy": "USDT",
+        "filled_amount": "970558",
+        "filled_value": "9.8810568864",
+        "last_filled_amount": "970558",
+        "last_filled_price": "0.0000101808",
+        "maker_fee_rate": "0",
+        "market": "PEPEUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179568305222,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754405430585
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 3640,
+      "data": {},
+      "message": "Order type and price not match, type of limit order price required, other not required"
+    },
+    "stop_loss": {
+      "code": 3640,
+      "data": {},
+      "message": "Order type and price not match, type of limit order price required, other not required"
+    },
+    "tp_price": 0.0,
+    "sl_price": 0.0,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 08:55:40 MDT",
+    "action": "buy",
+    "symbol": "PEPEUSDT",
+    "status": "live_sent",
+    "volume": 922768.651046,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "922768",
+        "client_id": "",
+        "created_at": 1754405732449,
+        "fee": "0.00469287",
+        "fee_ccy": "USDT",
+        "filled_amount": "922768",
+        "filled_value": "9.3857501584",
+        "last_filled_amount": "922768",
+        "last_filled_price": "0.0000101713",
+        "maker_fee_rate": "0",
+        "market": "PEPEUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179568707474,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754405732449
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 3640,
+      "data": {},
+      "message": "Order type and price not match, type of limit order price required, other not required"
+    },
+    "stop_loss": {
+      "code": 3640,
+      "data": {},
+      "message": "Order type and price not match, type of limit order price required, other not required"
+    },
+    "tp_price": 0.0,
+    "sl_price": 0.0,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 08:58:12 MDT",
+    "action": "buy",
+    "symbol": "SOLUSDT",
+    "status": "live_sent",
+    "volume": 0.054262,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.05",
+        "client_id": "",
+        "created_at": 1754405884175,
+        "fee": "0.00410675",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.05",
+        "filled_value": "8.2135",
+        "last_filled_amount": "0.05",
+        "last_filled_price": "164.27",
+        "maker_fee_rate": "0",
+        "market": "SOLUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179568903522,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754405884175
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179568908264
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179568909848
+      },
+      "message": "OK"
+    },
+    "tp_price": 168.29,
+    "sl_price": 162.55,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 09:02:38 MDT",
+    "action": "buy",
+    "symbol": "SOLUSDT",
+    "status": "live_sent",
+    "volume": 0.051729,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.05",
+        "client_id": "",
+        "created_at": 1754406149107,
+        "fee": "0.00410675",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.05",
+        "filled_value": "8.2135",
+        "last_filled_amount": "0.05",
+        "last_filled_price": "164.27",
+        "maker_fee_rate": "0",
+        "market": "SOLUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179569295718,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754406149107
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179569302907
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179569305764
+      },
+      "message": "OK"
+    },
+    "tp_price": 168.38,
+    "sl_price": 162.63,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 09:02:40 MDT",
+    "action": "buy",
+    "symbol": "PEPEUSDT",
+    "status": "live_sent",
+    "volume": 836196.529292,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "836196",
+        "client_id": "",
+        "created_at": 1754406150774,
+        "fee": "0.00424854",
+        "fee_ccy": "USDT",
+        "filled_amount": "836196",
+        "filled_value": "8.4970892736",
+        "last_filled_amount": "836196",
+        "last_filled_price": "0.0000101616",
+        "maker_fee_rate": "0",
+        "market": "PEPEUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179569298616,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754406150774
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 3640,
+      "data": {},
+      "message": "Order type and price not match, type of limit order price required, other not required"
+    },
+    "stop_loss": {
+      "code": 3640,
+      "data": {},
+      "message": "Order type and price not match, type of limit order price required, other not required"
+    },
+    "tp_price": 0.0,
+    "sl_price": 0.0,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 09:03:40 MDT",
+    "action": "buy",
+    "symbol": "ADAUSDT",
+    "status": "live_sent",
+    "volume": 10.536421,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "10",
+        "client_id": "",
+        "created_at": 1754406210912,
+        "fee": "0.0036405",
+        "fee_ccy": "USDT",
+        "filled_amount": "10",
+        "filled_value": "7.281",
+        "last_filled_amount": "10",
+        "last_filled_price": "0.7281",
+        "maker_fee_rate": "0",
+        "market": "ADAUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179569383226,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754406210913
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179569389007
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179569393098
+      },
+      "message": "OK"
+    },
+    "tp_price": 0.75,
+    "sl_price": 0.72,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 09:34:53 MDT",
+    "action": "buy",
+    "symbol": "DOGEUSDT",
+    "status": "live_sent",
+    "volume": 58.19725,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "58",
+        "client_id": "",
+        "created_at": 1754408084265,
+        "fee": "0.00576079",
+        "fee_ccy": "USDT",
+        "filled_amount": "58",
+        "filled_value": "11.521584",
+        "last_filled_amount": "58",
+        "last_filled_price": "0.198648",
+        "maker_fee_rate": "0",
+        "market": "DOGEUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179571897498,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754408084265
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179571906403
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179571909265
+      },
+      "message": "OK"
+    },
+    "tp_price": 0.2,
+    "sl_price": 0.2,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 09:38:10 MDT",
+    "action": "buy",
+    "symbol": "SOLUSDT",
+    "status": "live_sent",
+    "volume": 0.087674,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.08",
+        "client_id": "",
+        "created_at": 1754408281131,
+        "fee": "0.0065472",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.08",
+        "filled_value": "13.0944",
+        "last_filled_amount": "0.08",
+        "last_filled_price": "163.68",
+        "maker_fee_rate": "0",
+        "market": "SOLUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179572222884,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754408281131
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179572231297
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179572235226
+      },
+      "message": "OK"
+    },
+    "tp_price": 167.78,
+    "sl_price": 162.05,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 09:40:40 MDT",
+    "action": "buy",
+    "symbol": "DOGEUSDT",
+    "status": "live_sent",
+    "volume": 69.155708,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "69",
+        "client_id": "",
+        "created_at": 1754408430378,
+        "fee": "0.00683258",
+        "fee_ccy": "USDT",
+        "filled_amount": "69",
+        "filled_value": "13.665174",
+        "last_filled_amount": "69",
+        "last_filled_price": "0.198046",
+        "maker_fee_rate": "0",
+        "market": "DOGEUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179572422676,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754408430378
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179572429251
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179572431605
+      },
+      "message": "OK"
+    },
+    "tp_price": 0.2,
+    "sl_price": 0.2,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 09:44:14 MDT",
+    "action": "buy",
+    "symbol": "SOLUSDT",
+    "status": "live_sent",
+    "volume": 0.079543,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.07",
+        "client_id": "",
+        "created_at": 1754408645557,
+        "fee": "0.00572635",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.07",
+        "filled_value": "11.4527",
+        "last_filled_amount": "0.07",
+        "last_filled_price": "163.61",
+        "maker_fee_rate": "0",
+        "market": "SOLUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179572707313,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754408645557
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179572712514
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179572715438
+      },
+      "message": "OK"
+    },
+    "tp_price": 167.65,
+    "sl_price": 161.92,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 09:45:41 MDT",
+    "action": "buy",
+    "symbol": "AVAXUSDT",
+    "status": "live_sent",
+    "volume": 0.573236,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.5",
+        "client_id": "",
+        "created_at": 1754408732401,
+        "fee": "0.00542887",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.5",
+        "filled_value": "10.85775",
+        "last_filled_amount": "0.5",
+        "last_filled_price": "21.7155",
+        "maker_fee_rate": "0",
+        "market": "AVAXUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179572812661,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754408732401
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179572819437
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179572820908
+      },
+      "message": "OK"
+    },
+    "tp_price": 22.24,
+    "sl_price": 21.48,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 09:47:06 MDT",
+    "action": "buy",
+    "symbol": "PEPEUSDT",
+    "status": "live_sent",
+    "volume": 1179013.406028,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "1179013",
+        "client_id": "",
+        "created_at": 1754408816965,
+        "fee": "0.00595336",
+        "fee_ccy": "USDT",
+        "filled_amount": "1179013",
+        "filled_value": "11.9067343857",
+        "last_filled_amount": "1179013",
+        "last_filled_price": "0.0000100989",
+        "maker_fee_rate": "0",
+        "market": "PEPEUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179572923154,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754408816965
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 3640,
+      "data": {},
+      "message": "Order type and price not match, type of limit order price required, other not required"
+    },
+    "stop_loss": {
+      "code": 3640,
+      "data": {},
+      "message": "Order type and price not match, type of limit order price required, other not required"
+    },
+    "tp_price": 0.0,
+    "sl_price": 0.0,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 09:49:23 MDT",
+    "action": "buy",
+    "symbol": "DOGEUSDT",
+    "status": "live_sent",
+    "volume": 57.038238,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "57",
+        "client_id": "",
+        "created_at": 1754408925268,
+        "fee": "0.00564602",
+        "fee_ccy": "USDT",
+        "filled_amount": "57",
+        "filled_value": "11.292042",
+        "last_filled_amount": "57",
+        "last_filled_price": "0.198106",
+        "maker_fee_rate": "0",
+        "market": "DOGEUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179573071090,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754408925268
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179573121447
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179573123981
+      },
+      "message": "OK"
+    },
+    "tp_price": 0.2,
+    "sl_price": 0.2,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 09:49:29 MDT",
+    "action": "buy",
+    "symbol": "ADAUSDT",
+    "status": "live_sent",
+    "volume": 14.868246,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "14",
+        "client_id": "",
+        "created_at": 1754408960837,
+        "fee": "0.0050575",
+        "fee_ccy": "USDT",
+        "filled_amount": "14",
+        "filled_value": "10.115",
+        "last_filled_amount": "14",
+        "last_filled_price": "0.7225",
+        "maker_fee_rate": "0",
+        "market": "ADAUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179573123802,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754408960837
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179573129704
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179573132001
+      },
+      "message": "OK"
+    },
+    "tp_price": 0.74,
+    "sl_price": 0.71,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 09:50:35 MDT",
+    "action": "buy",
+    "symbol": "ADAUSDT",
+    "status": "live_sent",
+    "volume": 14.175443,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "14",
+        "client_id": "",
+        "created_at": 1754409028188,
+        "fee": "0.005054",
+        "fee_ccy": "USDT",
+        "filled_amount": "14",
+        "filled_value": "10.108",
+        "last_filled_amount": "14",
+        "last_filled_price": "0.722",
+        "maker_fee_rate": "0",
+        "market": "ADAUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179573210867,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754409028188
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179573215380
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179573217974
+      },
+      "message": "OK"
+    },
+    "tp_price": 0.74,
+    "sl_price": 0.71,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 09:50:36 MDT",
+    "action": "buy",
+    "symbol": "SOLUSDT",
+    "status": "live_sent",
+    "volume": 0.062519,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.06",
+        "client_id": "",
+        "created_at": 1754409028575,
+        "fee": "0.0049068",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.06",
+        "filled_value": "9.8136",
+        "last_filled_amount": "0.06",
+        "last_filled_price": "163.56",
+        "maker_fee_rate": "0",
+        "market": "SOLUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179573211311,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754409028575
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179573215896
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179573219039
+      },
+      "message": "OK"
+    },
+    "tp_price": 167.59,
+    "sl_price": 161.87,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 09:50:37 MDT",
+    "action": "buy",
+    "symbol": "DOGEUSDT",
+    "status": "live_sent",
+    "volume": 51.668614,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "51",
+        "client_id": "",
+        "created_at": 1754409028716,
+        "fee": "0.00504346",
+        "fee_ccy": "USDT",
+        "filled_amount": "51",
+        "filled_value": "10.086933",
+        "last_filled_amount": "51",
+        "last_filled_price": "0.197783",
+        "maker_fee_rate": "0",
+        "market": "DOGEUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179573211574,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754409028716
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179573216827
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179573219483
+      },
+      "message": "OK"
+    },
+    "tp_price": 0.2,
+    "sl_price": 0.2,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 09:53:55 MDT",
+    "action": "buy",
+    "symbol": "PEPEUSDT",
+    "status": "live_sent",
+    "volume": 864048.829258,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "864048",
+        "client_id": "",
+        "created_at": 1754409225557,
+        "fee": "0.00436384",
+        "fee_ccy": "USDT",
+        "filled_amount": "864048",
+        "filled_value": "8.7276918257",
+        "last_filled_amount": "293825",
+        "last_filled_price": "0.000010101",
+        "maker_fee_rate": "0",
+        "market": "PEPEUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179573466565,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754409225557
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 3640,
+      "data": {},
+      "message": "Order type and price not match, type of limit order price required, other not required"
+    },
+    "stop_loss": {
+      "code": 3640,
+      "data": {},
+      "message": "Order type and price not match, type of limit order price required, other not required"
+    },
+    "tp_price": 0.0,
+    "sl_price": 0.0,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 09:55:38 MDT",
+    "action": "buy",
+    "symbol": "ADAUSDT",
+    "status": "live_sent",
+    "volume": 11.466914,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "11",
+        "client_id": "",
+        "created_at": 1754409329523,
+        "fee": "0.00397595",
+        "fee_ccy": "USDT",
+        "filled_amount": "11",
+        "filled_value": "7.9519",
+        "last_filled_amount": "11",
+        "last_filled_price": "0.7229",
+        "maker_fee_rate": "0",
+        "market": "ADAUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179573584820,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754409329523
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179573589178
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179573591907
+      },
+      "message": "OK"
+    },
+    "tp_price": 0.74,
+    "sl_price": 0.71,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 09:56:02 MDT",
+    "action": "buy",
+    "symbol": "PEPEUSDT",
+    "status": "live_sent",
+    "volume": 779853.730993,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "779853",
+        "client_id": "",
+        "created_at": 1754409353334,
+        "fee": "0.00394718",
+        "fee_ccy": "USDT",
+        "filled_amount": "779853",
+        "filled_value": "7.8943739337",
+        "last_filled_amount": "779853",
+        "last_filled_price": "0.0000101229",
+        "maker_fee_rate": "0",
+        "market": "PEPEUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179573617194,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754409353334
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 3640,
+      "data": {},
+      "message": "Order type and price not match, type of limit order price required, other not required"
+    },
+    "stop_loss": {
+      "code": 3640,
+      "data": {},
+      "message": "Order type and price not match, type of limit order price required, other not required"
+    },
+    "tp_price": 0.0,
+    "sl_price": 0.0,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 10:18:32 MDT",
+    "action": "sell",
+    "symbol": "SOLUSDT",
+    "status": "live_sent",
+    "volume": 0.73,
+    "leverage": "5",
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.73",
+        "client_id": "",
+        "created_at": 1754410707723,
+        "fee": "0.05986365",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.73",
+        "filled_value": "119.7273",
+        "last_filled_amount": "0.73",
+        "last_filled_price": "164.01",
+        "maker_fee_rate": "0",
+        "market": "SOLUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179575184919,
+        "price": "0",
+        "realized_pnl": "-0.31206206",
+        "side": "sell",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754410707723
+      },
+      "message": "OK"
+    },
+    "take_profit": null,
+    "stop_loss": null,
+    "tp_price": 168.55,
+    "sl_price": 162.79,
+    "bot": "Coinbot 2.0",
+    "pnl": -0.32,
+    "margin": 24.00787241
+  },
+  {
+    "time": "2025-08-05 10:20:36 MDT",
+    "action": "sell",
+    "symbol": "PEPEUSDT",
+    "status": "live_sent",
+    "volume": 16183964.0,
+    "leverage": "5",
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "16183964",
+        "client_id": "",
+        "created_at": 1754410832210,
+        "fee": "0.08211095",
+        "fee_ccy": "USDT",
+        "filled_amount": "16183964",
+        "filled_value": "164.2219195008",
+        "last_filled_amount": "16183964",
+        "last_filled_price": "0.0000101472",
+        "maker_fee_rate": "0",
+        "market": "PEPEUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179575309860,
+        "price": "0",
+        "realized_pnl": "-0.19459755",
+        "side": "sell",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754410832210
+      },
+      "message": "OK"
+    },
+    "take_profit": null,
+    "stop_loss": null,
+    "tp_price": 0.0,
+    "sl_price": 0.0,
+    "bot": "Coinbot 2.0",
+    "pnl": -0.2609518075,
+    "margin": 32.90072685
+  },
+  {
+    "time": "2025-08-05 10:20:55 MDT",
+    "action": "sell",
+    "symbol": "DOGEUSDT",
+    "status": "live_sent",
+    "volume": 235.0,
+    "leverage": "5",
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "235",
+        "client_id": "",
+        "created_at": 1754410851083,
+        "fee": "0.02341974",
+        "fee_ccy": "USDT",
+        "filled_amount": "235",
+        "filled_value": "46.839495",
+        "last_filled_amount": "235",
+        "last_filled_price": "0.199317",
+        "maker_fee_rate": "0",
+        "market": "DOGEUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179575328167,
+        "price": "0",
+        "realized_pnl": "0.273762",
+        "side": "sell",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754410851083
+      },
+      "message": "OK"
+    },
+    "take_profit": null,
+    "stop_loss": null,
+    "tp_price": 0.2,
+    "sl_price": 0.2,
+    "bot": "Coinbot 2.0",
+    "pnl": 0.250263,
+    "margin": 9.3131466
+  },
+  {
+    "time": "2025-08-05 10:21:02 MDT",
+    "action": "sell",
+    "symbol": "ADAUSDT",
+    "status": "live_sent",
+    "volume": 39.0,
+    "leverage": "5",
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "39",
+        "client_id": "",
+        "created_at": 1754410858132,
+        "fee": "0.01417845",
+        "fee_ccy": "USDT",
+        "filled_amount": "39",
+        "filled_value": "28.3569",
+        "last_filled_amount": "39",
+        "last_filled_price": "0.7271",
+        "maker_fee_rate": "0",
+        "market": "ADAUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179575335205,
+        "price": "0",
+        "realized_pnl": "0.182",
+        "side": "sell",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754410858132
+      },
+      "message": "OK"
+    },
+    "take_profit": null,
+    "stop_loss": null,
+    "tp_price": 0.74,
+    "sl_price": 0.72,
+    "bot": "Coinbot 2.0",
+    "pnl": 0.1509,
+    "margin": 5.63498
+  },
+  {
+    "time": "2025-08-05 11:30:42 MDT",
+    "action": "sell",
+    "symbol": "AVAXUSDT",
+    "status": "live_sent",
+    "volume": 0.5,
+    "leverage": "5",
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.5",
+        "client_id": "",
+        "created_at": 1754415038393,
+        "fee": "0.00547135",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.5",
+        "filled_value": "10.9427",
+        "last_filled_amount": "0.5",
+        "last_filled_price": "21.8854",
+        "maker_fee_rate": "0",
+        "market": "AVAXUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179579787086,
+        "price": "0",
+        "realized_pnl": "0.08495",
+        "side": "sell",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754415038393
+      },
+      "message": "OK"
+    },
+    "take_profit": null,
+    "stop_loss": null,
+    "tp_price": 22.26,
+    "sl_price": 21.5,
+    "bot": "Coinbot 2.0",
+    "pnl": 0.082,
+    "margin": 2.17155
+  },
+  {
+    "time": "2025-08-05 12:50:46 MDT",
+    "action": "buy",
+    "symbol": "BTCUSDT",
+    "status": "live_sent",
+    "volume": 0.000229,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.0002",
+        "client_id": "",
+        "created_at": 1754419836290,
+        "fee": "0.01133863",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.0002",
+        "filled_value": "22.677274",
+        "last_filled_amount": "0.0002",
+        "last_filled_price": "113386.37",
+        "maker_fee_rate": "0",
+        "market": "BTCUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179584579248,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754419836290
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179584586186
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179584588535
+      },
+      "message": "OK"
+    },
+    "tp_price": 116217.21,
+    "sl_price": 112248.81,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 12:51:17 MDT",
+    "action": "sell",
+    "symbol": "BTCUSDT",
+    "status": "live_sent",
+    "volume": 0.0002,
+    "leverage": "5",
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.0002",
+        "client_id": "",
+        "created_at": 1754419875322,
+        "fee": "0.01133863",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.0002",
+        "filled_value": "22.67727",
+        "last_filled_amount": "0.0001",
+        "last_filled_price": "113386.35",
+        "maker_fee_rate": "0",
+        "market": "BTCUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179584623705,
+        "price": "0",
+        "realized_pnl": "-0.000004",
+        "side": "sell",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754419875322
+      },
+      "message": "OK"
+    },
+    "take_profit": null,
+    "stop_loss": null,
+    "tp_price": null,
+    "sl_price": null,
+    "bot": "Coinbot 3.0",
+    "pnl": -0.0026720000000001166,
+    "margin": 4.5354548,
+    "side": "Long"
+  },
+  {
+    "time": "2025-08-05 12:55:25 MDT",
+    "action": "buy",
+    "symbol": "AVAXUSDT",
+    "status": "live_sent",
+    "volume": 1.191427,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "1.1",
+        "client_id": "",
+        "created_at": 1754420116097,
+        "fee": "0.01197553",
+        "fee_ccy": "USDT",
+        "filled_amount": "1.1",
+        "filled_value": "23.95107",
+        "last_filled_amount": "1.1",
+        "last_filled_price": "21.7737",
+        "maker_fee_rate": "0",
+        "market": "AVAXUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179584891348,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754420116097
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179584896352
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179584899075
+      },
+      "message": "OK"
+    },
+    "tp_price": 22.32,
+    "sl_price": 21.56,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 12:55:58 MDT",
+    "action": "sell",
+    "symbol": "AVAXUSDT",
+    "status": "live_sent",
+    "volume": 1.1,
+    "leverage": "5",
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "1.1",
+        "client_id": "",
+        "created_at": 1754420156302,
+        "fee": "0.01195593",
+        "fee_ccy": "USDT",
+        "filled_amount": "1.1",
+        "filled_value": "23.91186",
+        "last_filled_amount": "0.5",
+        "last_filled_price": "21.738",
+        "maker_fee_rate": "0",
+        "market": "AVAXUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179584933857,
+        "price": "0",
+        "realized_pnl": "-0.03921",
+        "side": "sell",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754420156302
+      },
+      "message": "OK"
+    },
+    "take_profit": null,
+    "stop_loss": null,
+    "tp_price": null,
+    "sl_price": null,
+    "bot": "Coinbot 3.0",
+    "pnl": -0.02387000000000299,
+    "margin": 4.790214,
+    "side": "Long"
+  },
+  {
+    "time": "2025-08-05 12:59:26 MDT",
+    "action": "buy",
+    "symbol": "DOTUSDT",
+    "status": "live_sent",
+    "volume": 7.216451,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "7.2",
+        "client_id": "",
+        "created_at": 1754420357707,
+        "fee": "0.01294956",
+        "fee_ccy": "USDT",
+        "filled_amount": "7.2",
+        "filled_value": "25.89912",
+        "last_filled_amount": "7.2",
+        "last_filled_price": "3.5971",
+        "maker_fee_rate": "0",
+        "market": "DOTUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179585091377,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754420357707
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179585094026
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179585094922
+      },
+      "message": "OK"
+    },
+    "tp_price": 3.68,
+    "sl_price": 3.56,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 12:59:47 MDT",
+    "action": "sell",
+    "symbol": "DOTUSDT",
+    "status": "live_sent",
+    "volume": 7.2,
+    "leverage": "5",
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "7.2",
+        "client_id": "",
+        "created_at": 1754420384574,
+        "fee": "0.0129384",
+        "fee_ccy": "USDT",
+        "filled_amount": "7.2",
+        "filled_value": "25.8768",
+        "last_filled_amount": "7.2",
+        "last_filled_price": "3.594",
+        "maker_fee_rate": "0",
+        "market": "DOTUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179585114327,
+        "price": "0",
+        "realized_pnl": "-0.02232",
+        "side": "sell",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754420384574
+      },
+      "message": "OK"
+    },
+    "take_profit": null,
+    "stop_loss": null,
+    "tp_price": null,
+    "sl_price": null,
+    "bot": "Coinbot 3.0",
+    "pnl": -0.01296000000000177,
+    "margin": 5.207904,
+    "side": "Long"
+  },
+  {
+    "time": "2025-08-05 13:20:27 MDT",
+    "action": "buy",
+    "symbol": "BTCUSDT",
+    "status": "live_sent",
+    "volume": 0.000228,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.0002",
+        "client_id": "",
+        "created_at": 1754421619309,
+        "fee": "0.0113683",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.0002",
+        "filled_value": "22.7366",
+        "last_filled_amount": "0.0002",
+        "last_filled_price": "113683",
+        "maker_fee_rate": "0",
+        "market": "BTCUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179586299304,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754421619309
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179586303700
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179586305478
+      },
+      "message": "OK"
+    },
+    "tp_price": 116523.24,
+    "sl_price": 112544.4,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 13:51:00 MDT",
+    "action": "buy",
+    "symbol": "SOLUSDT",
+    "status": "live_sent",
+    "volume": 0.152187,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.15",
+        "client_id": "",
+        "created_at": 1754423451667,
+        "fee": "0.01221675",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.15",
+        "filled_value": "24.4335",
+        "last_filled_amount": "0.15",
+        "last_filled_price": "162.89",
+        "maker_fee_rate": "0",
+        "market": "SOLUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179587889907,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754423451667
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179587894098
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179587896306
+      },
+      "message": "OK"
+    },
+    "tp_price": 166.89,
+    "sl_price": 161.19,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 13:51:01 MDT",
+    "action": "buy",
+    "symbol": "ETHUSDT",
+    "status": "live_sent",
+    "volume": 0.006949,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.006",
+        "client_id": "",
+        "created_at": 1754423452189,
+        "fee": "0.01070172",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.006",
+        "filled_value": "21.40344",
+        "last_filled_amount": "0.006",
+        "last_filled_price": "3567.24",
+        "maker_fee_rate": "0",
+        "market": "ETHUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179587890372,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754423452189
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179587894961
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179587897136
+      },
+      "message": "OK"
+    },
+    "tp_price": 3654.99,
+    "sl_price": 3530.18,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 13:55:42 MDT",
+    "action": "buy",
+    "symbol": "SOLUSDT",
+    "status": "live_sent",
+    "volume": 0.13817,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.13",
+        "client_id": "",
+        "created_at": 1754423732229,
+        "fee": "0.0105755",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.13",
+        "filled_value": "21.151",
+        "last_filled_amount": "0.13",
+        "last_filled_price": "162.7",
+        "maker_fee_rate": "0",
+        "market": "SOLUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179588184170,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754423732229
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179588189018
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179588190395
+      },
+      "message": "OK"
+    },
+    "tp_price": 166.77,
+    "sl_price": 161.07,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 13:57:14 MDT",
+    "action": "buy",
+    "symbol": "DOTUSDT",
+    "status": "live_sent",
+    "volume": 5.974924,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "5.9",
+        "client_id": "",
+        "created_at": 1754423826130,
+        "fee": "0.01057752",
+        "fee_ccy": "USDT",
+        "filled_amount": "5.9",
+        "filled_value": "21.15504",
+        "last_filled_amount": "5.9",
+        "last_filled_price": "3.5856",
+        "maker_fee_rate": "0",
+        "market": "DOTUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179588273151,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754423826130
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179588277065
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179588280096
+      },
+      "message": "OK"
+    },
+    "tp_price": 3.67,
+    "sl_price": 3.55,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 14:00:36 MDT",
+    "action": "buy",
+    "symbol": "DOTUSDT",
+    "status": "live_sent",
+    "volume": 5.677395,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "5.6",
+        "client_id": "",
+        "created_at": 1754424027914,
+        "fee": "0.01004696",
+        "fee_ccy": "USDT",
+        "filled_amount": "5.6",
+        "filled_value": "20.09392",
+        "last_filled_amount": "5.6",
+        "last_filled_price": "3.5882",
+        "maker_fee_rate": "0",
+        "market": "DOTUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179588469453,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754424027914
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179588472785
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179588474901
+      },
+      "message": "OK"
+    },
+    "tp_price": 3.68,
+    "sl_price": 3.55,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 14:01:04 MDT",
+    "action": "buy",
+    "symbol": "SOLUSDT",
+    "status": "live_sent",
+    "volume": 0.118836,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.11",
+        "client_id": "",
+        "created_at": 1754424055706,
+        "fee": "0.0089683",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.11",
+        "filled_value": "17.9366",
+        "last_filled_amount": "0.11",
+        "last_filled_price": "163.06",
+        "maker_fee_rate": "0",
+        "market": "SOLUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179588497890,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754424055706
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179588502809
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179588506013
+      },
+      "message": "OK"
+    },
+    "tp_price": 166.92,
+    "sl_price": 161.22,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 14:01:24 MDT",
+    "action": "buy",
+    "symbol": "AVAXUSDT",
+    "status": "live_sent",
+    "volume": 0.850067,
+    "leverage": 5,
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.8",
+        "client_id": "",
+        "created_at": 1754424075310,
+        "fee": "0.00868744",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.8",
+        "filled_value": "17.37488",
+        "last_filled_amount": "0.8",
+        "last_filled_price": "21.7186",
+        "maker_fee_rate": "0",
+        "market": "AVAXUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179588519529,
+        "price": "0",
+        "realized_pnl": "0",
+        "side": "buy",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754424075310
+      },
+      "message": "OK"
+    },
+    "take_profit": {
+      "code": 0,
+      "data": {
+        "stop_id": 179588524337
+      },
+      "message": "OK"
+    },
+    "stop_loss": {
+      "code": 0,
+      "data": {
+        "stop_id": 179588526654
+      },
+      "message": "OK"
+    },
+    "tp_price": 22.25,
+    "sl_price": 21.49,
+    "bot": "Coinbot 2.0"
+  },
+  {
+    "time": "2025-08-05 14:21:51 MDT",
+    "action": "sell",
+    "symbol": "SOLUSDT",
+    "status": "live_sent",
+    "volume": 0.39,
+    "leverage": "5",
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.39",
+        "client_id": "",
+        "created_at": 1754425307168,
+        "fee": "0.03185325",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.39",
+        "filled_value": "63.7065",
+        "last_filled_amount": "0.21",
+        "last_filled_price": "163.35",
+        "maker_fee_rate": "0",
+        "market": "SOLUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179589509838,
+        "price": "0",
+        "realized_pnl": "0.1854",
+        "side": "sell",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754425307168
+      },
+      "message": "OK"
+    },
+    "take_profit": null,
+    "stop_loss": null,
+    "tp_price": 166.95,
+    "sl_price": 161.25,
+    "bot": "Coinbot 2.0",
+    "pnl": 0.2,
+    "margin": 12.70422
+  },
+  {
+    "time": "2025-08-05 14:25:37 MDT",
+    "action": "sell",
+    "symbol": "BTCUSDT",
+    "status": "live_sent",
+    "volume": 0.0002,
+    "leverage": "5",
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.0002",
+        "client_id": "",
+        "created_at": 1754425533535,
+        "fee": "0.01138623",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.0002",
+        "filled_value": "22.772474",
+        "last_filled_amount": "0.0002",
+        "last_filled_price": "113862.37",
+        "maker_fee_rate": "0",
+        "market": "BTCUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179589669691,
+        "price": "0",
+        "realized_pnl": "0.035874",
+        "side": "sell",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754425533535
+      },
+      "message": "OK"
+    },
+    "take_profit": null,
+    "stop_loss": null,
+    "tp_price": 116525.07,
+    "sl_price": 112546.17,
+    "bot": "Coinbot 2.0",
+    "pnl": 0.04,
+    "margin": 4.54732
+  },
+  {
+    "time": "2025-08-05 14:26:01 MDT",
+    "action": "sell",
+    "symbol": "DOTUSDT",
+    "status": "live_sent",
+    "volume": 11.5,
+    "leverage": "5",
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "11.5",
+        "client_id": "",
+        "created_at": 1754425557395,
+        "fee": "0.02070345",
+        "fee_ccy": "USDT",
+        "filled_amount": "11.5",
+        "filled_value": "41.4069",
+        "last_filled_amount": "11.5",
+        "last_filled_price": "3.6006",
+        "maker_fee_rate": "0",
+        "market": "DOTUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179589683726,
+        "price": "0",
+        "realized_pnl": "0.15794",
+        "side": "sell",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754425557395
+      },
+      "message": "OK"
+    },
+    "take_profit": null,
+    "stop_loss": null,
+    "tp_price": 3.68,
+    "sl_price": 3.55,
+    "bot": "Coinbot 2.0",
+    "pnl": 0.1833,
+    "margin": 8.249792
+  },
+  {
+    "time": "2025-08-05 14:40:39 MDT",
+    "action": "sell",
+    "symbol": "ETHUSDT",
+    "status": "live_sent",
+    "volume": 0.006,
+    "leverage": "5",
+    "entry_result": {
+      "code": 0,
+      "data": {
+        "amount": "0.006",
+        "client_id": "",
+        "created_at": 1754426435506,
+        "fee": "0.01074597",
+        "fee_ccy": "USDT",
+        "filled_amount": "0.006",
+        "filled_value": "21.49194",
+        "last_filled_amount": "0.006",
+        "last_filled_price": "3581.99",
+        "maker_fee_rate": "0",
+        "market": "ETHUSDT",
+        "market_type": "FUTURES",
+        "order_id": 179590358223,
+        "price": "0",
+        "realized_pnl": "0.0885",
+        "side": "sell",
+        "taker_fee_rate": "0.0005",
+        "type": "market",
+        "unfilled_amount": "0",
+        "updated_at": 1754426435506
+      },
+      "message": "OK"
+    },
+    "take_profit": null,
+    "stop_loss": null,
+    "tp_price": 3656.42,
+    "sl_price": 3531.57,
+    "bot": "Coinbot 2.0",
+    "pnl": 0.07,
+    "margin": 4.285788
+  }
+]

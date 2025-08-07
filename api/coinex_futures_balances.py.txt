@@ -1,0 +1,108 @@
+# api/coinex_futures_balances.py
+import requests
+import logging
+from .coinex_sign import sign, coinex_headers, API_SECRET
+BASE_URL = "https://api.coinex.com"
+
+def get_futures_balance():
+    path = "/v2/assets/futures/balance"
+    method = "GET"
+    query_params = {}
+    signature, timestamp = sign(method, path, query_params, API_SECRET)
+    headers = coinex_headers(signature, timestamp)
+    url = BASE_URL + path
+    response = requests.get(url, headers=headers)
+    try:
+        return response.json()
+    except Exception:
+        return {"error": response.text}
+
+def get_open_positions():
+    """
+    Returns a list of dicts: [{market, open_interest, avg_entry_price, mark_price, leverage, margin_avbl, unrealized_pnl, fee, side}, ...]
+    """
+    path = "/v2/futures/pending-position"
+    method = "GET"
+    query_params = {"market_type": "FUTURES"}
+    params_str = '&'.join([f"{k}={query_params[k]}" for k in sorted(query_params)])
+    signature, timestamp = sign(method, path, query_params, API_SECRET)
+    headers = coinex_headers(signature, timestamp)
+    url = BASE_URL + path + "?" + params_str
+    response = requests.get(url, headers=headers)
+    try:
+        data = response.json()
+        logging.debug(f"get_open_positions: raw response={data}")
+        open_positions = []
+        if data.get("code") == 0 and "data" in data:
+            for pos in data["data"]:
+                open_positions.append({
+                    "market": pos.get("market"),
+                    "open_interest": pos.get("open_interest"),
+                    "avg_entry_price": pos.get("avg_entry_price"),
+                    "mark_price": pos.get("settle_price"),
+                    "leverage": pos.get("leverage"),
+                    "margin_avbl": pos.get("margin_avbl"),
+                    "unrealized_pnl": pos.get("unrealized_pnl"),
+                    "fee": pos.get("deal_asset_fee", "-"),
+                    "side": pos.get("side"),
+                })
+        return open_positions
+    except Exception as e:
+        logging.error(f"Error fetching positions: {e}")
+        return []
+
+def get_trade_logs():
+    """
+    Returns a list of dicts: [{time, symbol, side, size, fill_price, leverage, fees, pl, status}, ...]
+    """
+    path = "/v2/futures/finished-order"
+    method = "GET"
+    query_params = {"market_type": "FUTURES", "limit": "50"}
+    params_str = '&'.join([f"{k}={query_params[k]}" for k in sorted(query_params)])
+    signature, timestamp = sign(method, path, query_params, API_SECRET)
+    headers = coinex_headers(signature, timestamp)
+    url = BASE_URL + path + "?" + params_str
+    response = requests.get(url, headers=headers)
+    try:
+        data = response.json()
+        trade_logs = []
+        if data.get("code") == 0 and "data" in data:
+            for trade in data["data"]:
+                trade_logs.append({
+                    "time": trade.get("created_at"),
+                    "symbol": trade.get("market"),
+                    "side": trade.get("side"),
+                    "size": trade.get("filled_amount"),
+                    "fill_price": trade.get("price"),
+                    "leverage": trade.get("leverage", "-"),
+                    "fees": trade.get("fee"),
+                    "pl": trade.get("realized_pnl"),
+                    "status": "finished",
+                })
+        return trade_logs
+    except Exception as e:
+        logging.error(f"Error fetching trade logs: {e}")
+        return []
+
+def get_all_pending_stop_orders():
+    """
+    Fetch all pending stop orders across all markets.
+    Returns list of dicts for pending stop orders.
+    """
+    path = "/v2/futures/pending-stop-order"
+    method = "GET"
+    query_params = {"market_type": "FUTURES"}
+    params_str = '&'.join([f"{k}={query_params[k]}" for k in sorted(query_params)])
+    signature, timestamp = sign(method, path, query_params, API_SECRET)
+    headers = coinex_headers(signature, timestamp)
+    url = BASE_URL + path + "?" + params_str
+    try:
+        response = requests.get(url, headers=headers)
+        data = response.json()
+        logging.debug(f"get_all_pending_stop_orders: raw response={data}")
+        if data.get("code") == 0 and "data" in data:
+            return data["data"]
+        return []
+    except Exception as e:
+        logging.error(f"Error fetching all pending stop orders: {e}")
+        return []

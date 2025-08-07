@@ -1,0 +1,16 @@
+LIVE_TRADING_STATE_FILE = os.path.join(DATA_DIR, "live_trading_state.json")
+
+def load_live_trading_state():
+    try:
+        with open(LIVE_TRADING_STATE_FILE, "r") as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+def save_live_trading_state(state):
+    with open(LIVE_TRADING_STATE_FILE, "w") as f:
+        json.dump(state, f)
+
+def is_live_trading_enabled(bot_id):
+    state = load_live_trading_state()
+    return state.get(bot_id, False)

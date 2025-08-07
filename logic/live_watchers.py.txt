@@ -1,0 +1,120 @@
+# logic/live_watchers.py
+
+import os
+import json
+import time
+import logging
+import threading
+from datetime import datetime as dt
+from zoneinfo import ZoneInfo
+from utils import pretty_now
+from api.coinex_futures_balances import get_futures_balance, get_open_positions
+from storage.live_state import save_live_trading_state, load_live_trading_state
+
+def reset_live_day_start_loop():
+    while True:
+        try:
+            now = dt.now(ZoneInfo("America/Edmonton"))
+            today_str = now.strftime("%Y-%m-%d")
+            try:
+                with open("data/kill_switch_daily_total.json", "r") as f:
+                    data = json.load(f)
+                last_date = data.get("date")
+            except Exception:
+                last_date = None
+
+            if last_date != today_str:
+                balance_data = get_futures_balance()
+                balance = 0.0
+                if balance_data.get('code') == 0:
+                    for asset in balance_data.get("data", []):
+                        if asset.get("ccy") == "USDT":
+                            balance = float(asset.get("available", 0.0))
+                open_positions = get_open_positions() or []
+                total_margin = sum(float(pos.get('margin', 0)) for pos in open_positions)
+                total_unrealized_pl = sum(float(pos.get('unrealized_pnl', 0)) for pos in open_positions)
+                total_equity = balance + total_margin + total_unrealized_pl
+                with open("data/kill_switch_daily_total.json", "w") as f:
+                    json.dump({"date": today_str, "start_balance": str(total_equity)}, f)
+                logging.info(f"[Live Day Reset] Reset live trading day_start to {total_equity} on {today_str}")
+            time.sleep(60)
+        except Exception as e:
+            logging.error(f"Error in reset_live_day_start_loop: {e}")
+            time.sleep(60)
+
+def live_position_watcher_loop():
+    state_path = "data/live_positions_state.json"
+    log_path = "data/live_trades.json"
+    while True:
+        try:
+            try:
+                with open(state_path, "r") as f:
+                    last_positions = json.load(f)
+            except Exception:
+                last_positions = {}
+
+            from api.coinex_futures_balances import get_open_positions
+            open_positions = get_open_positions() or []
+            current_positions = {pos["market"]: pos for pos in open_positions}
+
+            for market, old_pos in list(last_positions.items()):
+                if market not in current_positions:
+                    close_time = pretty_now()
+                    side = old_pos["side"]
+                    close_action = "sell" if side == "long" else "cover"
+                    size = float(old_pos["open_interest"])
+                    entry_price = float(old_pos["avg_entry_price"])
+                    close_price = float(old_pos.get("settle_price", entry_price))
+                    leverage = int(old_pos.get("leverage", 5))
+                    margin = float(old_pos.get("margin_avbl", 0))
+                    sign = 1 if side == "long" else -1
+                    pnl = size * (close_price - entry_price) * sign
+                    reason = "TP/SL"
+
+                    try:
+                        with open(log_path, "r") as f:
+                            live_log = json.load(f)
+                    except Exception:
+                        live_log = []
+                    live_log.append({
+                        "time": close_time,
+                        "action": close_action,
+                        "symbol": market,
+                        "status": "live_sent",
+                        "volume": size,
+                        "leverage": leverage,
+                        "entry": entry_price,
+                        "exit": close_price,
+                        "profit": pnl,
+                        "reason": reason,
+                        "margin": margin,
+                        "side": side.capitalize()
+                    })
+                    with open(log_path, "w") as f:
+                        json.dump(live_log, f, indent=2)
+                    del last_positions[market]
+
+            for pos in open_positions:
+                market = pos["market"]
+                last_positions[market] = pos
+            with open(state_path, "w") as f:
+                json.dump(last_positions, f, indent=2)
+            time.sleep(10)
+        except Exception as e:
+            logging.error(f"live_position_watcher_loop error: {e}")
+            time.sleep(30)
+
+def orphan_cleanup_loop(clean_orphan_stop_orders_func):
+    while True:
+        try:
+            clean_orphan_stop_orders_func()
+            time.sleep(5)
+        except Exception as e:
+            logging.error(f"Error in orphan_cleanup_loop: {e}")
+            time.sleep(5)
+
+# Utility to start all watcher threads (call this ONCE in main.py if you want them running)
+def start_all_watchers(clean_orphan_stop_orders_func):
+    threading.Thread(target=reset_live_day_start_loop, daemon=True).start()
+    threading.Thread(target=live_position_watcher_loop, daemon=True).start()
+    threading.Thread(target=orphan_cleanup_loop, args=(clean_orphan_stop_orders_func,), daemon=True).start()

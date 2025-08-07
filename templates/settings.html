@@ -1,0 +1,84 @@
+<!doctype html>
+<html>
+<head>
+    <title>Settings</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">  <!-- Assuming you have a CSS file -->
+</head>
+<body>
+    <header>
+        <div class="price-ticker">
+            Bitcoin:
+            {% if btc_price is not none and btc_price|float > 0 %}
+                ${{ btc_price|round(2) }}
+            {% else %}
+                N/A
+            {% endif %}
+        </div>
+        <div class="vpn-status">
+            VPN: {% if vpn_enabled %}ENABLED{% else %}DISABLED{% endif %}
+            ({{ vpn_location|default('Unknown') }})
+        </div>
+        {% if session.get('settings_auth') %}
+            <a href="{{ url_for('settings_logout') }}">Logout</a>
+        {% endif %}
+    </header>
+    <nav class="tabs">
+        {% for bot_id, bot in bots.items() %}
+            <a href="{{ url_for('dashboard', bot=bot_id) }}" class="tab" style="background-color: {{ bot.color }};">
+                {{ bot.name }}
+            </a>
+        {% endfor %}
+        <a href="{{ url_for('live_trading') }}" class="tab live-tab">Live Trading</a>
+    </nav>
+    <main>
+        <h1>Settings</h1>
+        <form method="post">
+            <input type="hidden" name="save_settings" value="1">
+            {% for bot_id, bot in bots.items() %}
+                <section>
+                    <h2>{{ bot.name }} Settings</h2>
+                    <div class="form-group">
+                        <label for="leverage_{{ bot_id }}">Leverage:</label>
+                        <input type="number" id="leverage_{{ bot_id }}" name="leverage_{{ bot_id }}" value="{{ bots_settings[bot_id].get('leverage', 5) }}" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="stop_loss_pct_{{ bot_id }}">Stop Loss %:</label>
+                        <input type="number" step="0.1" id="stop_loss_pct_{{ bot_id }}" name="stop_loss_pct_{{ bot_id }}" value="{{ bots_settings[bot_id].get('stop_loss_pct', 2.5) }}" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="take_profit_pct_{{ bot_id }}">Take Profit %:</label>
+                        <input type="number" step="0.1" id="take_profit_pct_{{ bot_id }}" name="take_profit_pct_{{ bot_id }}" value="{{ bots_settings[bot_id].get('take_profit_pct', 3.0) }}" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="allocation_pct_{{ bot_id }}">Allocation %:</label>
+                        <input type="number" step="0.1" id="allocation_pct_{{ bot_id }}" name="allocation_pct_{{ bot_id }}" value="{{ bots_settings[bot_id].get('allocation_pct', 100) }}" min="0" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="buy_hours_{{ bot_id }}">Buy Hours (e.g., 09:00-17:00,20:00-22:00):</label>
+                        <input type="text" id="buy_hours_{{ bot_id }}" name="buy_hours_{{ bot_id }}" value="{{ bots_settings[bot_id].get('buy_hours', '') }}">
+                    </div>
+                    <div class="form-group">
+                        <label for="entry_order_type_{{ bot_id }}">Entry Order Type:</label>
+                        <select id="entry_order_type_{{ bot_id }}" name="entry_order_type_{{ bot_id }}">
+                            <option value="market" {% if bots_settings[bot_id].get('entry_order_type', 'market') == 'market' %}selected{% endif %}>Market</option>
+                            <option value="limit" {% if bots_settings[bot_id].get('entry_order_type', 'market') == 'limit' %}selected{% endif %}>Limit</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="exit_order_type_{{ bot_id }}">Exit Order Type:</label>
+                        <select id="exit_order_type_{{ bot_id }}" name="exit_order_type_{{ bot_id }}">
+                            <option value="market" {% if bots_settings[bot_id].get('exit_order_type', 'market') == 'market' %}selected{% endif %}>Market</option>
+                            <option value="limit" {% if bots_settings[bot_id].get('exit_order_type', 'market') == 'limit' %}selected{% endif %}>Limit</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="kill_switch_pct_{{ bot_id }}">Kill Switch %:</label>
+                        <input type="number" step="0.1" id="kill_switch_pct_{{ bot_id }}" name="kill_switch_pct_{{ bot_id }}" value="{{ bots_settings[bot_id].get('kill_switch_pct', 5.0) }}" min="0" required>
+                    </div>
+                </section>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary">Save All Settings</button>
+        </form>
+    </main>
+</body>
+</html>

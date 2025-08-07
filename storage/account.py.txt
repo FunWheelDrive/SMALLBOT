@@ -1,0 +1,28 @@
+# storage/account.py
+
+import os
+import json
+import logging
+from config import BOTS, STARTING_BALANCE
+from threading import Lock
+
+file_lock = Lock()
+
+def load_account(bot_id):
+    data_file = BOTS[bot_id]["data_file"]
+    if not os.path.exists(data_file):
+        return {"balance": STARTING_BALANCE, "positions": {}, "trade_log": []}
+    with file_lock, open(data_file, "r") as f:
+        account = json.load(f)
+    account.setdefault("balance", STARTING_BALANCE)
+    if not isinstance(account["balance"], (int, float)):
+        logging.error(f"load_account: invalid balance type for bot {bot_id}, balance={account['balance']}, resetting to {STARTING_BALANCE}")
+        account["balance"] = STARTING_BALANCE
+    account.setdefault("positions", {})
+    account.setdefault("trade_log", [])
+    return account
+
+def save_account(bot_id, account):
+    data_file = BOTS[bot_id]["data_file"]
+    with file_lock, open(data_file, "w") as f:
+        json.dump(account, f, indent=2)
